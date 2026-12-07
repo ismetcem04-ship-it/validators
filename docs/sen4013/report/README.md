@@ -3,7 +3,7 @@
 | Folder / file | Content | Goes to report section |
 |---|---|---|
 | 00_baseline/baseline_coverage.txt | Original test suite: 1516 passed, 91% branch coverage | Introduction / Test environment |
-| 01_iban/iban_test_design.md | iban: input conditions, EP + BVA tables, coverage analysis, mutation results | Test Cases and Results (iban) |
+| 01_iban/iban_test_design.md | iban: EP + BVA (16 passed, 2 xfailed), coverage 100% + condition coverage, mutation 35/37 (100% adjusted) | Test Cases and Results (iban) |
 | screenshots/ | Terminal and HTML coverage screenshots | Figures in report + video |
 | ../ai_usage_log.md | AI usage record | Student AI Declaration |
 

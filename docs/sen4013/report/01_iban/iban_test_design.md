@@ -60,3 +60,27 @@ so condition coverage was checked manually:
 | _mod_check | True | V1-V3, B2-B5 |
 
 All condition outcomes are covered. Test effectiveness is measured next with mutation testing.
+
+## Mutation testing (mutmut 3.10.0)
+Config (pyproject.toml): only_mutate = iban.py, tests = tests/sen4013/test_iban_ours.py (our tests only).
+
+### Tool limitation and workaround
+mutmut skips decorated functions by design (see mutmut source, `mutation/file_mutation.py`: "ignore decorated functions").
+Every public validator in this library uses `@validator`, so by default only helper functions (`_char_value`, `_mod_check`) were mutated.
+Workaround, applied ONLY during the mutation run: `@validator def iban(...)` was rewritten as `def iban(...)` + `iban = validator(iban)`.
+The two forms are semantically identical (PEP 318). Verified: original + our tests still pass. The change was reverted after the run.
+
+### Results
+| Run | Mutants | Killed | Survived | Score |
+|---|---|---|---|---|
+| Default (decorated iban() skipped) | 23 | 23 | 0 | 100% (helpers only) |
+| With workaround (iban() included) | 37 | 35 | 2 | 94.6% raw |
+| Excluding equivalent mutants | 35 | 35 | 0 | 100% adjusted |
+
+### Surviving mutants (both equivalent)
+| Mutant | Change | Why it is equivalent |
+|---|---|---|
+| x_iban__mutmut_2 | `if value` -> `if (value) or True` | Empty string still fails the regex; None raises TypeError, which the @validator wrapper converts to ValidationError. Output is identical. |
+| x_iban__mutmut_11 | `[a-z]` -> `[A-Z]` in regex | Regex uses re.IGNORECASE, so letter case in the pattern has no effect. |
+
+Example killed mutant (for the video): x__mod_check__mutmut_10 changes `% 97` to `% 98`; valid-IBAN tests V1-V3 fail, so it is killed.

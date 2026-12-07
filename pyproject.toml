@@ -188,3 +188,8 @@ description = "unit tests"
 dependency_groups = ["testing"]
 extras = ["crypto-eth-addresses"]
 commands = [["pytest", "."]]
+
+[tool.mutmut]
+source_paths = ["src/validators/"]
+only_mutate = ["src/validators/iban.py"]
+pytest_add_cli_args_test_selection = ["tests/sen4013/test_iban_ours.py"]
