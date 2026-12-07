@@ -1,0 +1,8 @@
+# Final run - all test suites
+
+## Our tests only (tests/sen4013)
+254 passed, 20 xfailed in 0.21s
+
+## Full suite: original + ours, whole library
+TOTAL                                              828     45    306     36    93%
+1770 passed, 20 xfailed in 2.07s
