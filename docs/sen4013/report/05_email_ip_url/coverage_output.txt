@@ -1,0 +1,22 @@
+# Coverage of email.py, ip_address.py, url.py
+
+## Tests: tests/test_email.py tests/test_ip_address.py tests/test_url.py
+Name                           Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/email.py           15      3      8      1    74%   68-72
+src/validators/ip_address.py      34      4     16      4    84%   86, 90, 131, 135
+src/validators/url.py             55      3     20      1    92%   77, 153-154
+428 passed in 0.56s
+
+## Tests: tests/sen4013/test_email_ip_url_ours.py
+Name                           Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/email.py           15      0      8      0   100%
+src/validators/ip_address.py      34      0     16      0   100%
+src/validators/url.py             55      7     20      2    85%   81, 83, 151-154, 241-242
+105 passed, 8 xfailed in 0.47s
+
+## Tests: tests/test_email.py tests/test_ip_address.py tests/test_url.py tests/sen4013/test_email_ip_url_ours.py
+Name                           Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/email.py           15      0      8      0   100%
+src/validators/ip_address.py      34      0     16      0   100%
+src/validators/url.py             55      2     20      0    95%   153-154
+533 passed, 8 xfailed in 0.69s
