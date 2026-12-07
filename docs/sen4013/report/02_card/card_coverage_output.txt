@@ -1,0 +1,16 @@
+# Coverage of src/validators/card.py
+
+## Tests: tests/test_card.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/card.py      45      1      2      1    96%   33
+128 passed in 0.27s
+
+## Tests: tests/sen4013/test_card_ours.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/card.py      45     10      2      0    79%   127-128, 149-150, 171-172, 193-194, 215-216
+33 passed, 5 xfailed in 0.24s
+
+## Tests: tests/test_card.py tests/sen4013/test_card_ours.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/card.py      45      0      2      0   100%
+161 passed, 5 xfailed in 0.32s
