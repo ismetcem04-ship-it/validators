@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/ismetcemgokce/Desktop/validators
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.9
+collected 1516 items
+
+tests/crypto_addresses/test_bsc_address.py .........................     [  1%]
+tests/crypto_addresses/test_btc_address.py ..........                    [  2%]
+tests/crypto_addresses/test_complete_addresses.py ....................   [  3%]
+tests/crypto_addresses/test_eth_address.py ..................            [  4%]
+tests/crypto_addresses/test_trx_address.py ...........................   [  6%]
+tests/i18n/test_es.py .................................................. [  9%]
+...........................                                              [ 11%]
+tests/i18n/test_fi.py ..........................................         [ 14%]
+tests/i18n/test_fr.py ......................................             [ 16%]
+tests/i18n/test_ind.py .................                                 [ 18%]
+tests/i18n/test_ru.py ..........................                         [ 19%]
+tests/test__extremes.py ............                                     [ 20%]
+tests/test_between.py ..............                                     [ 21%]
+tests/test_card.py ..................................................... [ 25%]
+........................................................................ [ 29%]
+...                                                                      [ 29%]
+tests/test_complete_values.py ...................................        [ 32%]
+tests/test_country.py ...............................                    [ 34%]
+tests/test_cron.py ................................                      [ 36%]
+tests/test_domain.py ................................................... [ 39%]
+........................................................................ [ 44%]
+..                                                                       [ 44%]
+tests/test_email.py ...................................                  [ 46%]
+tests/test_encoding.py ................................................. [ 50%]
+........................                                                 [ 51%]
+tests/test_finance.py ..................................                 [ 54%]
+tests/test_hashes.py ................................................... [ 57%]
+..................                                                       [ 58%]
+tests/test_hostname.py ................................................. [ 61%]
+.................                                                        [ 62%]
+tests/test_iban.py ........                                              [ 63%]
+tests/test_ip_address.py ............................................... [ 66%]
+..................                                                       [ 67%]
+tests/test_length.py ........                                            [ 68%]
+tests/test_mac_address.py ........                                       [ 68%]
+tests/test_slug.py ..................................................... [ 72%]
+.............                                                            [ 73%]
+tests/test_uri.py ...................................................... [ 76%]
+.......                                                                  [ 77%]
+tests/test_url.py ...................................................... [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+..........................................................               [ 98%]
+tests/test_uuid.py ........                                              [ 99%]
+tests/test_validation_failure.py ..........                              [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/validators/__init__.py                          22      0      0      0   100%
+src/validators/_extremes.py                         10      0      0      0   100%
+src/validators/between.py                           19      0      8      0   100%
+src/validators/card.py                              45      1      2      1    96%   33
+src/validators/country.py                           42      3     26      4    90%   231, 235->237, 261, 347
+src/validators/cron.py                              39      3     24      3    90%   29, 56, 70
+src/validators/crypto_addresses/__init__.py          5      0      0      0   100%
+src/validators/crypto_addresses/bsc_address.py       9      1      4      1    85%   31
+src/validators/crypto_addresses/btc_address.py      17      1      4      1    90%   49
+src/validators/crypto_addresses/eth_address.py      23      4     10      2    82%   13-14, 55, 60
+src/validators/crypto_addresses/trx_address.py      25      5      8      3    76%   23, 27-28, 31, 58
+src/validators/domain.py                            47      3     18      3    91%   36, 39, 95
+src/validators/email.py                             15      3      8      1    74%   68-72
+src/validators/encoding.py                          14      0      0      0   100%
+src/validators/finance.py                           66      6     40      6    89%   18, 20, 22, 37, 49, 147
+src/validators/hashes.py                            20      0      0      0   100%
+src/validators/hostname.py                          35      0     16      0   100%
+src/validators/i18n/__init__.py                      6      0      0      0   100%
+src/validators/i18n/es.py                           39      0     12      0   100%
+src/validators/i18n/fi.py                           34      0      8      0   100%
+src/validators/i18n/fr.py                           39      1     18      1    96%   112
+src/validators/i18n/ind.py                           8      0      0      0   100%
+src/validators/i18n/ru.py                           20      4      6      2    77%   34, 55-57
+src/validators/iban.py                              10      0      0      0   100%
+src/validators/ip_address.py                        34      4     16      4    84%   86, 90, 131, 135
+src/validators/length.py                            10      0      4      0   100%
+src/validators/mac_address.py                        7      0      2      0   100%
+src/validators/slug.py                               6      0      0      0   100%
+src/validators/uri.py                               57     12     38     10    77%   19, 25, 52, 56-57, 60, 116, 120, 136, 144, 148, 154
+src/validators/url.py                               55      3     20      1    92%   77, 153-154
+src/validators/utils.py                             36      2     10      2    91%   82, 93
+src/validators/uuid.py                              14      1      4      1    89%   35
+--------------------------------------------------------------------------------------------
+TOTAL                                              828     57    306     46    91%
+============================= 1516 passed in 1.09s =============================

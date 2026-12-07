@@ -179,3 +179,4 @@ mise.toml
 
 # taplo
 .taplo.toml
+mutants/
