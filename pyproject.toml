@@ -191,5 +191,5 @@ commands = [["pytest", "."]]
 
 [tool.mutmut]
 source_paths = ["src/validators/"]
-only_mutate = ["src/validators/cron.py"]
-pytest_add_cli_args_test_selection = ["tests/sen4013/test_cron_ours.py"]
+only_mutate = ["src/validators/between.py", "src/validators/length.py"]
+pytest_add_cli_args_test_selection = ["tests/sen4013/test_between_length_ours.py"]
