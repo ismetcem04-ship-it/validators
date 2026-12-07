@@ -1,0 +1,16 @@
+# Coverage of src/validators/cron.py
+
+## Tests: tests/test_cron.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/cron.py      39      3     24      3    90%   29, 56, 70
+32 passed in 0.21s
+
+## Tests: tests/sen4013/test_cron_ours.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/cron.py      39      0     24      0   100%
+55 passed, 4 xfailed in 0.25s
+
+## Tests: tests/test_cron.py tests/sen4013/test_cron_ours.py
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+src/validators/cron.py      39      0     24      0   100%
+87 passed, 4 xfailed in 0.34s
