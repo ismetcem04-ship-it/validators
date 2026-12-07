@@ -41,3 +41,22 @@ Check digits computed so every value passes mod-97 (only length varies).
 | B4 | 29 | GB4411111111111111111111111111111 | Valid | Valid |
 | B5 | 30 | GB57111111111111111111111111111111 | Valid | Valid |
 | B6 | 31 | GB901111111111111111111111111111111 | Invalid | Invalid |
+
+## Structural testing (branch coverage)
+Command: `pytest tests/sen4013/test_iban_ours.py --cov=validators.iban --cov-branch --cov-report=term-missing`
+Result (our tests only): iban.py 10 statements, 0 missed, 0 branches -> 100%
+
+Note: coverage.py measured 0 branches because all decisions are in one return expression
+(`(regex and _mod_check(value)) if value else False`). 100% does not prove every condition outcome was exercised,
+so condition coverage was checked manually:
+
+| Decision | Outcome | Covered by |
+|---|---|---|
+| if value | False | I1 |
+| if value | True | all other tests |
+| regex match | False | I2, I3, I4, I5, I6, B1, B6 |
+| regex match | True | V1-V3, I7, B2-B5 |
+| _mod_check | False | I7 |
+| _mod_check | True | V1-V3, B2-B5 |
+
+All condition outcomes are covered. Test effectiveness is measured next with mutation testing.
