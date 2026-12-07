@@ -12,3 +12,7 @@
 
 Each new module gets its own folder: 02_card/, 03_cron/, ...
 Screenshot naming: `<module>_<step>.png`, e.g. `iban_ep_bva_tests.png`, `iban_coverage.png`.
+
+## How to re-run everything
+`./docs/sen4013/run_sen4013.sh` runs our tests and opens the HTML coverage report (htmlcov/ours/index.html).
+`./docs/sen4013/run_sen4013.sh mutation <iban|card|cron|between_length|email_ip>` runs mutation testing for one module and restores the source files afterwards.
