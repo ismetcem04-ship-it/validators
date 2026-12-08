@@ -1,0 +1,13 @@
+### mutant 19
+--- src/validators/iban.py
++++ src/validators/iban.py
+@@ -43,6 +43,6 @@
+             and _mod_check(value)
+         )
+         if value
+-        else False
++        else True
+     )
+ 
+
+

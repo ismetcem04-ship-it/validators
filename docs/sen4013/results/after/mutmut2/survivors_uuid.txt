@@ -1,0 +1,14 @@
+### mutant 6
+--- src/validators/uuid.py
++++ src/validators/uuid.py
+@@ -37,7 +37,7 @@
+         return True
+     try:
+         return UUID(value) or re.match(
+-            r"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$", value
++            r"XX^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$XX", value
+         )
+     except ValueError:
+         return False
+
+

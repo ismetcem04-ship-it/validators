@@ -1,0 +1,56 @@
+### mutant 7
+--- src/validators/length.py
++++ src/validators/length.py
+@@ -38,7 +38,7 @@
+         (ValueError): If either `min_val` or `max_val` is negative.
+     """
+     if min_val is not None and min_val < 0:
+-        raise ValueError("Length cannot be negative. `min_val` is less than zero.")
++        raise ValueError("XXLength cannot be negative. `min_val` is less than zero.XX")
+     if max_val is not None and max_val < 0:
+         raise ValueError("Length cannot be negative. `max_val` is less than zero.")
+ 
+
+
+### mutant 9
+--- src/validators/length.py
++++ src/validators/length.py
+@@ -39,7 +39,7 @@
+     """
+     if min_val is not None and min_val < 0:
+         raise ValueError("Length cannot be negative. `min_val` is less than zero.")
+-    if max_val is not None and max_val < 0:
++    if max_val is not None and max_val <= 0:
+         raise ValueError("Length cannot be negative. `max_val` is less than zero.")
+ 
+     return bool(between(len(value), min_val=min_val, max_val=max_val))
+
+
+### mutant 10
+--- src/validators/length.py
++++ src/validators/length.py
+@@ -39,7 +39,7 @@
+     """
+     if min_val is not None and min_val < 0:
+         raise ValueError("Length cannot be negative. `min_val` is less than zero.")
+-    if max_val is not None and max_val < 0:
++    if max_val is not None and max_val < 1:
+         raise ValueError("Length cannot be negative. `max_val` is less than zero.")
+ 
+     return bool(between(len(value), min_val=min_val, max_val=max_val))
+
+
+### mutant 12
+--- src/validators/length.py
++++ src/validators/length.py
+@@ -40,7 +40,7 @@
+     if min_val is not None and min_val < 0:
+         raise ValueError("Length cannot be negative. `min_val` is less than zero.")
+     if max_val is not None and max_val < 0:
+-        raise ValueError("Length cannot be negative. `max_val` is less than zero.")
++        raise ValueError("XXLength cannot be negative. `max_val` is less than zero.XX")
+ 
+     return bool(between(len(value), min_val=min_val, max_val=max_val))
+ 
+
+

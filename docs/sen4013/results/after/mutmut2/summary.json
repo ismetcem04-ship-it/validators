@@ -1,0 +1,117 @@
+[
+  {
+    "module": "iban",
+    "tests": [
+      "tests/test_iban.py",
+      "tests/sen4013/test_iban_ours.py"
+    ],
+    "total": 19,
+    "killed": 19,
+    "survived": 0,
+    "suspicious": 0,
+    "score": 100.0
+  },
+  {
+    "module": "card",
+    "tests": [
+      "tests/test_card.py",
+      "tests/sen4013/test_card_ours.py"
+    ],
+    "total": 81,
+    "killed": 81,
+    "survived": 0,
+    "suspicious": 0,
+    "score": 100.0
+  },
+  {
+    "module": "cron",
+    "tests": [
+      "tests/test_cron.py",
+      "tests/sen4013/test_cron_ours.py"
+    ],
+    "total": 65,
+    "killed": 65,
+    "survived": 0,
+    "suspicious": 0,
+    "score": 100.0
+  },
+  {
+    "module": "between",
+    "tests": [
+      "tests/test_between.py",
+      "tests/sen4013/test_between_ours.py"
+    ],
+    "total": 15,
+    "killed": 13,
+    "survived": 2,
+    "suspicious": 0,
+    "score": 86.7
+  },
+  {
+    "module": "length",
+    "tests": [
+      "tests/test_length.py",
+      "tests/sen4013/test_length_ours.py"
+    ],
+    "total": 12,
+    "killed": 12,
+    "survived": 0,
+    "suspicious": 0,
+    "score": 100.0
+  },
+  {
+    "module": "email",
+    "tests": [
+      "tests/test_email.py",
+      "tests/sen4013/test_email_ours.py"
+    ],
+    "total": 47,
+    "killed": 43,
+    "survived": 4,
+    "suspicious": 0,
+    "score": 91.5
+  },
+  {
+    "module": "ip_address",
+    "tests": [
+      "tests/test_ip_address.py",
+      "tests/sen4013/test_ip_address_ours.py"
+    ],
+    "total": 41,
+    "killed": 39,
+    "survived": 2,
+    "suspicious": 0,
+    "score": 95.1
+  },
+  {
+    "module": "url",
+    "tests": [
+      "tests/test_url.py",
+      "tests/sen4013/test_url_ours.py"
+    ],
+    "total": 120,
+    "killed": 100,
+    "survived": 20,
+    "suspicious": 0,
+    "score": 83.3
+  },
+  {
+    "module": "uuid",
+    "tests": [
+      "tests/test_uuid.py",
+      "tests/sen4013/test_uuid_ours.py"
+    ],
+    "total": 8,
+    "killed": 7,
+    "survived": 1,
+    "suspicious": 0,
+    "score": 87.5
+  },
+  {
+    "module": "TOTAL",
+    "total": 408,
+    "killed": 379,
+    "survived": 29,
+    "score": 92.9
+  }
+]
