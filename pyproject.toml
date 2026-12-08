@@ -189,7 +189,15 @@ dependency_groups = ["testing"]
 extras = ["crypto-eth-addresses"]
 commands = [["pytest", "."]]
 
+####################
+#  SEN4013 mutmut  #
+####################
+
 [tool.mutmut]
 source_paths = ["src/validators/"]
-only_mutate = ["src/validators/email.py", "src/validators/ip_address.py"]
-pytest_add_cli_args_test_selection = ["tests/sen4013/test_email_ip_url_ours.py"]
+only_mutate = [
+    "src/validators/iban.py", "src/validators/card.py",
+    "src/validators/cron.py", "src/validators/between.py", "src/validators/length.py",
+    "src/validators/email.py", "src/validators/ip_address.py", "src/validators/url.py",
+]
+pytest_add_cli_args_test_selection = ["tests/"]

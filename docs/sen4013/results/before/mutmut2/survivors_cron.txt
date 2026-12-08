@@ -1,0 +1,182 @@
+### mutant 6
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -8,7 +8,7 @@
+     # An item may carry a step, e.g. "*/5", "1-30/2" or "5/10".
+     if "/" in item:
+         base, _, step = item.partition("/")
+-        if not step.isdecimal() or int(step) < 1:
++        if not step.isdecimal() or int(step) <= 1:
+             return False
+     else:
+         base = item
+
+
+### mutant 7
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -8,7 +8,7 @@
+     # An item may carry a step, e.g. "*/5", "1-30/2" or "5/10".
+     if "/" in item:
+         base, _, step = item.partition("/")
+-        if not step.isdecimal() or int(step) < 1:
++        if not step.isdecimal() or int(step) < 2:
+             return False
+     else:
+         base = item
+
+
+### mutant 21
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -18,7 +18,7 @@
+ 
+     if "-" in base:
+         parts = base.split("-")
+-        if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
++        if len(parts) != 2 or not parts[1].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+         return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
+
+
+### mutant 24
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -18,7 +18,7 @@
+ 
+     if "-" in base:
+         parts = base.split("-")
+-        if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
++        if len(parts) != 2 and not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+         return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
+
+
+### mutant 30
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -21,7 +21,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start < max_val and min_val <= end <= max_val and start <= end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+
+### mutant 31
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -21,7 +21,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start <= max_val and min_val < end <= max_val and start <= end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+
+### mutant 33
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -21,7 +21,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start <= max_val and min_val <= end <= max_val and start < end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+
+### mutant 37
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -26,7 +26,7 @@
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+ 
+-    return False
++    return True
+ 
+ 
+ def _validate_cron_component(component: str, min_val: int, max_val: int):
+
+
+### mutant 42
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -53,7 +53,7 @@
+         (ValidationError): If `value` is an invalid cron string.
+     """
+     if not value:
+-        return False
++        return True
+ 
+     try:
+         minutes, hours, days, months, weekdays = value.strip().split()
+
+
+### mutant 44
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -58,7 +58,7 @@
+     try:
+         minutes, hours, days, months, weekdays = value.strip().split()
+     except ValueError as err:
+-        raise ValueError("Badly formatted cron string") from err
++        raise ValueError("XXBadly formatted cron stringXX") from err
+ 
+     if not _validate_cron_component(minutes, 0, 59):
+         return False
+
+
+### mutant 47
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -60,7 +60,7 @@
+     except ValueError as err:
+         raise ValueError("Badly formatted cron string") from err
+ 
+-    if not _validate_cron_component(minutes, 0, 59):
++    if not _validate_cron_component(minutes, 0, 60):
+         return False
+     if not _validate_cron_component(hours, 0, 23):
+         return False
+
+
+### mutant 59
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -66,7 +66,7 @@
+         return False
+     if not _validate_cron_component(days, 1, 31):
+         return False
+-    if not _validate_cron_component(months, 1, 12):
++    if not _validate_cron_component(months, 1, 13):
+         return False
+     if not _validate_cron_component(weekdays, 0, 7):
+         return False
+
+
+### mutant 60
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -67,7 +67,7 @@
+     if not _validate_cron_component(days, 1, 31):
+         return False
+     if not _validate_cron_component(months, 1, 12):
+-        return False
++        return True
+     if not _validate_cron_component(weekdays, 0, 7):
+         return False
+ 
+
+

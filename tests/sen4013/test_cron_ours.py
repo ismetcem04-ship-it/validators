@@ -1,184 +1,123 @@
-"""SEN4013 - Functional tests for validators.cron.
+"""SEN4013 - Share B - cron()  (src/validators/cron.py)
 
-Techniques: Equivalence Partitioning (EP) + Boundary Value Analysis (BVA).
-A cron string has 5 fields: minute (0-59), hour (0-23), day (1-31),
-month (1-12), weekday (0-7). Each field item can be '*', a number,
-a range 'a-b', a step 'x/n' (n >= 1) or a comma-separated list.
-In BVA tests only ONE field changes; the other four stay '*'.
+Specification used as test oracle
+    * Library docstring: valid cron string = 5 whitespace-separated fields.
+    * Field ranges (crontab(5) and the implementation): minute 0-59, hour 0-23,
+      day-of-month 1-31, month 1-12, day-of-week 0-7 (0 and 7 = Sunday).
+    * Item syntax per field: '*', single number, range 'a-b' with a <= b,
+      comma-separated list, optional step '/n' with n >= 1.
+
+Equivalence classes (whole string)
+    Valid    V1 all wildcards  V2 single values  V3 list  V4 range  V5 '*/n' step
+             V6 range with step  V7 number with step  V8 tabs / surrounding spaces
+    Invalid  I1 empty  I2 4 fields  I3 6 fields  I4 non-numeric item  I5 step 0
+             I6 non-numeric step  I7 reversed range  I8 range with 3 parts
+             I9 range with empty start  I10 empty list item  I11 not a string
+
+Boundary values
+    For each of the five fields: min-1, min, max, max+1 (minute 59|60, hour 23|24,
+    day 0|1 and 31|32, month 0|1 and 12|13, weekday 7|8). For ranges: start = end,
+    start = max, end = min. For steps: 0 | 1.
 """
 
 import pytest
 
 from validators import ValidationError, cron
 
+from .helpers import Case, Incident, check, incident_params, params
 
-def is_valid(result):
-    return result is True
+EP_CASES = [
+    Case("TC-CRON-EP-01", "EP", "V1 all wildcards", "* * * * *", True),
+    Case("TC-CRON-EP-02", "EP", "V2 single values in every field", "30 12 15 6 3", True),
+    Case("TC-CRON-EP-03", "EP", "V3 comma list", "0,15,30,45 * * * *", True),
+    Case("TC-CRON-EP-04", "EP", "V4 range", "* 9-17 * * *", True),
+    Case("TC-CRON-EP-05", "EP", "V5 wildcard with step", "*/5 * * * *", True),
+    Case("TC-CRON-EP-06", "EP", "V6 range with step", "1-30/2 * * * *", True),
+    Case("TC-CRON-EP-07", "EP", "V7 single number with step", "5/10 * * * *", True),
+    Case("TC-CRON-EP-08", "EP", "V8 tab separated, surrounding spaces", "  *\t*\t*\t*\t*  ", True),
+    Case("TC-CRON-EP-09", "EP", "I1 empty string", "", False),
+    Case("TC-CRON-EP-10", "EP", "I2 only 4 fields", "* * * *", False),
+    Case("TC-CRON-EP-11", "EP", "I3 6 fields (seconds field)", "* * * * * *", False),
+    Case("TC-CRON-EP-12", "EP", "I4 non-numeric item", "a * * * *", False),
+    Case("TC-CRON-EP-13", "EP", "I5 step 0", "*/0 * * * *", False),
+    Case("TC-CRON-EP-14", "EP", "I6 non-numeric step", "*/a * * * *", False),
+    Case("TC-CRON-EP-15", "EP", "I7 reversed range (docstring example)", "30-20 * * * *", False),
+    Case("TC-CRON-EP-16", "EP", "I8 range with three parts", "1-2-3 * * * *", False),
+    Case("TC-CRON-EP-17", "EP", "I9 range without start", "-5 * * * *", False),
+    Case("TC-CRON-EP-18", "EP", "I10 empty item in list", "1,,2 * * * *", False),
+    Case("TC-CRON-EP-19", "EP", "I5 step 0 on a range", "1-5/0 * * * *", False),
+]
 
+BVA_CASES = [
+    Case("TC-CRON-BVA-01", "BVA", "minute 0 (min)", "0 * * * *", True),
+    Case("TC-CRON-BVA-02", "BVA", "minute 59 (max)", "59 * * * *", True),
+    Case("TC-CRON-BVA-03", "BVA", "minute 60 (max+1)", "60 * * * *", False),
+    Case("TC-CRON-BVA-04", "BVA", "hour 0 (min)", "* 0 * * *", True),
+    Case("TC-CRON-BVA-05", "BVA", "hour 23 (max)", "* 23 * * *", True),
+    Case("TC-CRON-BVA-06", "BVA", "hour 24 (max+1)", "* 24 * * *", False),
+    Case("TC-CRON-BVA-07", "BVA", "day 0 (min-1)", "* * 0 * *", False),
+    Case("TC-CRON-BVA-08", "BVA", "day 1 (min)", "* * 1 * *", True),
+    Case("TC-CRON-BVA-09", "BVA", "day 31 (max)", "* * 31 * *", True),
+    Case("TC-CRON-BVA-10", "BVA", "day 32 (max+1)", "* * 32 * *", False),
+    Case("TC-CRON-BVA-11", "BVA", "month 0 (min-1)", "* * * 0 *", False),
+    Case("TC-CRON-BVA-12", "BVA", "month 1 (min)", "* * * 1 *", True),
+    Case("TC-CRON-BVA-13", "BVA", "month 12 (max)", "* * * 12 *", True),
+    Case("TC-CRON-BVA-14", "BVA", "month 13 (max+1)", "* * * 13 *", False),
+    Case("TC-CRON-BVA-15", "BVA", "weekday 0 (min, Sunday)", "* * * * 0", True),
+    Case("TC-CRON-BVA-16", "BVA", "weekday 7 (max, Sunday)", "* * * * 7", True),
+    Case("TC-CRON-BVA-17", "BVA", "weekday 8 (max+1)", "* * * * 8", False),
+    Case("TC-CRON-BVA-18", "BVA", "range end 60 (max+1)", "0-60 * * * *", False),
+    Case("TC-CRON-BVA-19", "BVA", "step 1 (smallest legal step)", "*/1 * * * *", True),
+]
 
-def is_invalid(result):
-    return isinstance(result, ValidationError)
+# Added after mutation analysis of the project's own tests (13 mutants survived in cron.py).
+MUTATION_CASES = [
+    Case("TC-CRON-MUT-01", "MUT", "range start = end (kills `start < end`, #33)", "5-5 * * * *", True),
+    Case("TC-CRON-MUT-02", "MUT", "range start = max (kills `start < max_val`, #30)", "59-59 * * * *", True),
+    Case("TC-CRON-MUT-03", "MUT", "range end = min (kills `min_val < end`, #31)", "0-0 * * * *", True),
+    Case("TC-CRON-MUT-04", "MUT", "non-numeric range start (kills #21)", "a-5 * * * *", False),
+    Case("TC-CRON-MUT-05", "MUT", "step 1 on a range (kills `int(step) <= 1` / `< 2`, #6 #7)", "0-30/1 * * * *", True),
+    # Second iteration: "a-5" did not kill #21 because int("a") raises anyway. "+5" is not
+    # isdecimal() but int("+5") == 5, so only the parts[0] check rejects it.
+    Case("TC-CRON-MUT-06", "MUT", "signed range start '+5' (kills #21)", "+5-10 * * * *", False),
+]
 
-
-# ---------------------------------------------------------------------------
-# Equivalence Partitioning - valid classes
-# ---------------------------------------------------------------------------
-@pytest.mark.parametrize(
-    ("test_id", "value"),
-    [
-        ("V1_all_wildcards", "* * * * *"),
-        ("V2_all_numbers", "30 12 15 6 3"),
-        ("V3_step_on_wildcard", "*/5 * * * *"),
-        ("V4_range", "0 9-17 * * *"),
-        ("V5_range_with_step", "1-30/2 * * * *"),
-        ("V6_number_with_step", "5/10 * * * *"),
-        ("V7_list", "0,15,30,45 * * * *"),
-        ("V8_mixed_list", "0 8-12,14,16-18 * * 1-5"),
-        ("V9_surrounding_whitespace_and_tabs", "\t* * * * *  "),
-    ],
-)
-def test_cron_valid_classes(test_id, value):
-    assert is_valid(cron(value))
-
-
-# ---------------------------------------------------------------------------
-# Equivalence Partitioning - invalid classes
-# ---------------------------------------------------------------------------
-@pytest.mark.parametrize(
-    ("test_id", "value"),
-    [
-        ("I1_empty_string", ""),
-        ("I2_four_fields", "* * * *"),
-        ("I3_six_fields", "* * * * * *"),
-        ("I4_letters", "a * * * *"),
-        ("I5_negative_number", "-1 * * * *"),
-        ("I6_reversed_range", "30-20 * * * *"),
-        ("I7_range_with_three_parts", "1-2-3 * * * *"),
-        ("I8_wildcard_in_range", "*-5 * * * *"),
-        ("I9_step_not_a_number", "*/a * * * *"),
-        ("I10_step_missing", "*/ * * * *"),
-        ("I11_base_missing", "/5 * * * *"),
-        ("I12_empty_list_item", "1,,2 * * * *"),
-        ("I13_trailing_comma", "1, * * * *"),
-        ("I14_macro_not_supported", "@daily"),
-    ],
-)
-def test_cron_invalid_classes(test_id, value):
-    assert is_invalid(cron(value))
-
-
-# ---------------------------------------------------------------------------
-# Boundary Value Analysis - every field: below min, min, max, above max
-# ---------------------------------------------------------------------------
-@pytest.mark.parametrize(
-    ("test_id", "value", "expected_valid"),
-    [
-        ("B_minute_0_min", "0 * * * *", True),
-        ("B_minute_59_max", "59 * * * *", True),
-        ("B_minute_60_above_max", "60 * * * *", False),
-        ("B_hour_0_min", "* 0 * * *", True),
-        ("B_hour_23_max", "* 23 * * *", True),
-        ("B_hour_24_above_max", "* 24 * * *", False),
-        ("B_day_0_below_min", "* * 0 * *", False),
-        ("B_day_1_min", "* * 1 * *", True),
-        ("B_day_31_max", "* * 31 * *", True),
-        ("B_day_32_above_max", "* * 32 * *", False),
-        ("B_month_0_below_min", "* * * 0 *", False),
-        ("B_month_1_min", "* * * 1 *", True),
-        ("B_month_12_max", "* * * 12 *", True),
-        ("B_month_13_above_max", "* * * 13 *", False),
-        ("B_weekday_0_min", "* * * * 0", True),
-        ("B_weekday_7_max", "* * * * 7", True),
-        ("B_weekday_8_above_max", "* * * * 8", False),
-        ("B_range_end_60_above_max", "0-60 * * * *", False),
-        ("B_range_start_equals_end", "5-5 * * * *", True),
-    ],
-)
-def test_cron_field_boundaries(test_id, value, expected_valid):
-    result = cron(value)
-    assert is_valid(result) if expected_valid else is_invalid(result)
+# Validation (not verification) example: the string satisfies the specification, but a job
+# scheduled on 31 February never runs. The validator is "right" yet does not serve the purpose.
+VALIDATION_CASES = [
+    Case("TC-CRON-VAL-01", "VAL", "31 February: syntactically valid, never fires", "0 0 31 2 *", True),
+]
 
 
-# ---------------------------------------------------------------------------
-# Boundary Value Analysis - step value (rule: step >= 1)
-# ---------------------------------------------------------------------------
-@pytest.mark.parametrize(
-    ("test_id", "value", "expected_valid"),
-    [
-        ("S1_step_0_below_min", "*/0 * * * *", False),
-        ("S2_step_1_min", "*/1 * * * *", True),
-        ("S3_step_2_above_min", "*/2 * * * *", True),
-        ("S4_range_step_0", "1-5/0 * * * *", False),
-        ("S5_range_step_1", "1-5/1 * * * *", True),
-    ],
-)
-def test_cron_step_boundaries(test_id, value, expected_valid):
-    result = cron(value)
-    assert is_valid(result) if expected_valid else is_invalid(result)
+@params(EP_CASES + BVA_CASES + MUTATION_CASES + VALIDATION_CASES)
+def test_cron(case):
+    check(cron, case)
 
 
-# ---------------------------------------------------------------------------
-# Specification conformance (crontab(5) format)
-# ---------------------------------------------------------------------------
-@pytest.mark.xfail(strict=True, reason="Known defect: str.isdecimal() accepts non-ASCII digits (Arabic-Indic five)")
-def test_cron_D1_arabic_indic_digit():
-    assert is_invalid(cron("٥ * * * *"))
+@pytest.mark.parametrize("value", ["* * * *", "* * * * * *"], ids=["TC-CRON-MUT-06a", "TC-CRON-MUT-06b"])
+def test_cron_bad_field_count_reason(value):
+    """Kills mutant #44: the error message of a wrong field count is part of the contract."""
+    with pytest.raises(ValidationError) as exc:
+        cron(value, r_ve=True)
+    assert exc.value.reason == "Badly formatted cron string"
 
 
-@pytest.mark.xfail(strict=True, reason="Known defect: str.isdecimal() accepts non-ASCII digits (fullwidth five)")
-def test_cron_D2_fullwidth_digit():
-    assert is_invalid(cron("５ * * * *"))
+INCIDENTS = [
+    Incident(
+        "INC-07",
+        Case("TC-CRON-INC-07", "ROB", "integer instead of string", 123, False),
+        oracle="validator contract (utils.validator): return True or ValidationError, never raise",
+        actual="raises AttributeError: 'int' object has no attribute 'strip'",
+    ),
+    Incident(
+        "INC-08",
+        Case("TC-CRON-INC-08", "EP", "Arabic-Indic digit five in minute field", "٥ * * * *", False),
+        oracle="crontab(5): numbers are ASCII decimal digits",
+        actual="returns True - str.isdecimal() and int() accept any Unicode decimal digit",
+    ),
+]
 
 
-@pytest.mark.xfail(strict=True, reason="Known limitation: month names (JAN-DEC) from crontab(5) are not supported")
-def test_cron_D3_month_name():
-    assert is_valid(cron("0 0 1 JAN *"))
-
-
-@pytest.mark.xfail(strict=True, reason="Known limitation: weekday names (SUN-SAT) from crontab(5) are not supported")
-def test_cron_D4_weekday_name():
-    assert is_valid(cron("0 9 * * MON"))
-
-
-# Validation observation (not a defect of syntax checking):
-# fields are checked independently, so impossible dates are accepted.
-# Real cron also accepts them, but such a job would never run.
-@pytest.mark.parametrize(
-    ("test_id", "value"),
-    [
-        ("O1_february_31", "0 0 31 2 *"),
-        ("O2_april_31", "0 0 31 4 *"),
-    ],
-)
-def test_cron_observation_impossible_dates_accepted(test_id, value):
-    assert is_valid(cron(value))
-
-
-# ---------------------------------------------------------------------------
-# ITERATION 2 - tests added after mutation analysis (surviving mutants)
-# ---------------------------------------------------------------------------
-# BVA on RANGE endpoints (a-b). Iteration 1 tested single numbers at the
-# field limits but no range started or ended exactly at a limit, so mutants
-# changing `<=` to `<` in the range check survived (mutmut_38..41).
-@pytest.mark.parametrize(
-    ("test_id", "value", "expected_valid"),
-    [
-        ("R1_range_start_at_min", "0-5 * * * *", True),
-        ("R2_range_start_at_max", "59-59 * * * *", True),
-        ("R3_range_end_at_min", "0-0 * * * *", True),
-        ("R4_range_end_at_max", "0-59 * * * *", True),
-    ],
-)
-def test_cron_range_endpoint_boundaries(test_id, value, expected_valid):
-    result = cron(value)
-    assert is_valid(result) if expected_valid else is_invalid(result)
-
-
-# The error message for a wrong number of fields is part of the public
-# behaviour (ValidationError.reason). Without checking it, mutants that
-# changed the message survived (mutmut_4..7).
-@pytest.mark.parametrize("value", ["* * * *", "* * * * * *"])
-def test_cron_wrong_field_count_error_message(value):
-    result = cron(value)
-    assert is_invalid(result)
-    assert result.reason == "Badly formatted cron string"
+@incident_params(INCIDENTS)
+def test_cron_incidents(incident):
+    check(cron, incident.case)

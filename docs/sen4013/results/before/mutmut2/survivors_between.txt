@@ -1,0 +1,56 @@
+### mutant 1
+--- src/validators/between.py
++++ src/validators/between.py
+@@ -8,7 +8,7 @@
+ from ._extremes import AbsMax, AbsMin
+ from .utils import validator
+ 
+-PossibleValueTypes = TypeVar("PossibleValueTypes", int, float, str, datetime, None)
++PossibleValueTypes = TypeVar("XXPossibleValueTypesXX", int, float, str, datetime, None)
+ 
+ 
+ @validator
+
+
+### mutant 2
+--- src/validators/between.py
++++ src/validators/between.py
+@@ -8,7 +8,7 @@
+ from ._extremes import AbsMax, AbsMin
+ from .utils import validator
+ 
+-PossibleValueTypes = TypeVar("PossibleValueTypes", int, float, str, datetime, None)
++PossibleValueTypes = None
+ 
+ 
+ @validator
+
+
+### mutant 12
+--- src/validators/between.py
++++ src/validators/between.py
+@@ -72,7 +72,7 @@
+ 
+     try:
+         if min_val > max_val:
+-            raise ValueError("`min_val` cannot be greater than `max_val`")
++            raise ValueError("XX`min_val` cannot be greater than `max_val`XX")
+     except TypeError as err:
+         raise TypeError("Comparison type mismatch") from err
+ 
+
+
+### mutant 13
+--- src/validators/between.py
++++ src/validators/between.py
+@@ -74,7 +74,7 @@
+         if min_val > max_val:
+             raise ValueError("`min_val` cannot be greater than `max_val`")
+     except TypeError as err:
+-        raise TypeError("Comparison type mismatch") from err
++        raise TypeError("XXComparison type mismatchXX") from err
+ 
+     return min_val <= value <= max_val
+ 
+
+
