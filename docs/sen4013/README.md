@@ -6,7 +6,7 @@ Verification and validation of the `validators` library (version 0.36.0, upstrea
 | Path | Content |
 |---|---|
 | `tests/sen4013/` | Our test suite: one file per module (iban, card, uuid, cron, between, length, email, ip_address, url) and `helpers.py`. 380 tests: 366 pass, 14 are strict expected failures that document the open defects INC-01 to INC-14. |
-| `docs/sen4013/scripts/` | `run_mutation.py` runs mutmut 2.5.1 module by module and writes the summaries; `mutmut3_summary.py` summarises the mutmut 3 comparison run. |
+| `docs/sen4013/scripts/` | `run_mutation.py` runs mutmut 2.5.1 module by module and writes the summaries; `mutmut3_summary.py` summarises the mutmut 3 comparison run. `collect.py` gathers the test cases and results; `build_report.py` and `build_tools_review.py` (with the shared styles in `pdfstyle.py`, ReportLab) generate the Part 3 report and the Part 1 tools review PDFs. They expect the original layout (`scripts/`, `results/`, `deliverables/` next to the `validators/` checkout) and macOS system fonts. |
 | `docs/sen4013/results/` | Raw results before and after our tests: coverage JSON, JUnit XML, mutation summaries and the diffs of the surviving mutants. |
 | `docs/sen4013/pyproject_mutmut_config.diff` | The mutmut 3 configuration used for the comparison run described in the report (section 6.1). |
 
