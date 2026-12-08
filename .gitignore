@@ -180,3 +180,6 @@ mise.toml
 # taplo
 .taplo.toml
 mutants/
+
+.DS_Store
+docs/sen4013/pdf/
