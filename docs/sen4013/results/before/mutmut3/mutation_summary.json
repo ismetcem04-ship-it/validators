@@ -1,0 +1,37 @@
+[
+  {
+    "module": "cron",
+    "total": 55,
+    "killed": 45,
+    "survived": 10,
+    "score": 81.8
+  },
+  {
+    "module": "iban",
+    "total": 23,
+    "killed": 23,
+    "survived": 0,
+    "score": 100.0
+  },
+  {
+    "module": "ip_address",
+    "total": 22,
+    "killed": 21,
+    "survived": 1,
+    "score": 95.5
+  },
+  {
+    "module": "url",
+    "total": 217,
+    "killed": 113,
+    "survived": 104,
+    "score": 52.1
+  },
+  {
+    "module": "TOTAL",
+    "total": 317,
+    "killed": 202,
+    "survived": 115,
+    "score": 63.7
+  }
+]

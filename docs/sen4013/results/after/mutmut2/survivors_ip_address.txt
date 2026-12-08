@@ -1,0 +1,28 @@
+### mutant 23
+--- src/validators/ip_address.py
++++ src/validators/ip_address.py
+@@ -87,7 +87,7 @@
+     try:
+         if cidr:
+             if strict and value.count("/") != 1:
+-                raise ValueError("IPv4 address was expected in CIDR notation")
++                raise ValueError("XXIPv4 address was expected in CIDR notationXX")
+             return IPv4Network(value, strict=not host_bit) and _check_private_ip(value, private)
+         return IPv4Address(value) and _check_private_ip(value, private)
+     except (ValueError, AddressValueError, NetmaskValueError):
+
+
+### mutant 39
+--- src/validators/ip_address.py
++++ src/validators/ip_address.py
+@@ -132,7 +132,7 @@
+     try:
+         if cidr:
+             if strict and value.count("/") != 1:
+-                raise ValueError("IPv6 address was expected in CIDR notation")
++                raise ValueError("XXIPv6 address was expected in CIDR notationXX")
+             return IPv6Network(value, strict=not host_bit)
+         return IPv6Address(value)
+     except (ValueError, AddressValueError, NetmaskValueError):
+
+

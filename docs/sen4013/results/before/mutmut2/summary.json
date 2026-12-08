@@ -1,0 +1,108 @@
+[
+  {
+    "module": "iban",
+    "tests": [
+      "tests/test_iban.py"
+    ],
+    "total": 19,
+    "killed": 18,
+    "survived": 1,
+    "suspicious": 0,
+    "score": 94.7
+  },
+  {
+    "module": "card",
+    "tests": [
+      "tests/test_card.py"
+    ],
+    "total": 81,
+    "killed": 80,
+    "survived": 1,
+    "suspicious": 0,
+    "score": 98.8
+  },
+  {
+    "module": "cron",
+    "tests": [
+      "tests/test_cron.py"
+    ],
+    "total": 65,
+    "killed": 52,
+    "survived": 13,
+    "suspicious": 0,
+    "score": 80.0
+  },
+  {
+    "module": "between",
+    "tests": [
+      "tests/test_between.py"
+    ],
+    "total": 15,
+    "killed": 11,
+    "survived": 4,
+    "suspicious": 0,
+    "score": 73.3
+  },
+  {
+    "module": "length",
+    "tests": [
+      "tests/test_length.py"
+    ],
+    "total": 12,
+    "killed": 8,
+    "survived": 4,
+    "suspicious": 0,
+    "score": 66.7
+  },
+  {
+    "module": "email",
+    "tests": [
+      "tests/test_email.py"
+    ],
+    "total": 47,
+    "killed": 31,
+    "survived": 16,
+    "suspicious": 0,
+    "score": 66.0
+  },
+  {
+    "module": "ip_address",
+    "tests": [
+      "tests/test_ip_address.py"
+    ],
+    "total": 41,
+    "killed": 30,
+    "survived": 11,
+    "suspicious": 0,
+    "score": 73.2
+  },
+  {
+    "module": "url",
+    "tests": [
+      "tests/test_url.py"
+    ],
+    "total": 120,
+    "killed": 67,
+    "survived": 53,
+    "suspicious": 0,
+    "score": 55.8
+  },
+  {
+    "module": "uuid",
+    "tests": [
+      "tests/test_uuid.py"
+    ],
+    "total": 8,
+    "killed": 6,
+    "survived": 2,
+    "suspicious": 0,
+    "score": 75.0
+  },
+  {
+    "module": "TOTAL",
+    "total": 408,
+    "killed": 303,
+    "survived": 105,
+    "score": 74.3
+  }
+]

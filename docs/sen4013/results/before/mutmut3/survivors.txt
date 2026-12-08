@@ -1,0 +1,1571 @@
+### validators.cron.x__validate_cron_item__mutmut_5
+# validators.cron.x__validate_cron_item__mutmut_5: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -1,7 +1,7 @@
+ def _validate_cron_item(item: str, min_val: int, max_val: int):
+     # An item may carry a step, e.g. "*/5", "1-30/2" or "5/10".
+     if "/" in item:
+-        base, _, step = item.partition("/")
++        base, _, step = item.rpartition("/")
+         if not step.isdecimal() or int(step) < 1:
+             return False
+     else:
+
+### validators.cron.x__validate_cron_item__mutmut_10
+# validators.cron.x__validate_cron_item__mutmut_10: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -2,7 +2,7 @@
+     # An item may carry a step, e.g. "*/5", "1-30/2" or "5/10".
+     if "/" in item:
+         base, _, step = item.partition("/")
+-        if not step.isdecimal() or int(step) < 1:
++        if not step.isdecimal() or int(step) <= 1:
+             return False
+     else:
+         base = item
+
+### validators.cron.x__validate_cron_item__mutmut_11
+# validators.cron.x__validate_cron_item__mutmut_11: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -2,7 +2,7 @@
+     # An item may carry a step, e.g. "*/5", "1-30/2" or "5/10".
+     if "/" in item:
+         base, _, step = item.partition("/")
+-        if not step.isdecimal() or int(step) < 1:
++        if not step.isdecimal() or int(step) < 2:
+             return False
+     else:
+         base = item
+
+### validators.cron.x__validate_cron_item__mutmut_22
+# validators.cron.x__validate_cron_item__mutmut_22: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -12,7 +12,7 @@
+ 
+     if "-" in base:
+         parts = base.split("-")
+-        if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
++        if len(parts) != 2 or not parts[0].isdecimal() and not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+         return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
+
+### validators.cron.x__validate_cron_item__mutmut_23
+# validators.cron.x__validate_cron_item__mutmut_23: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -12,7 +12,7 @@
+ 
+     if "-" in base:
+         parts = base.split("-")
+-        if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
++        if len(parts) != 2 and not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+         return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
+
+### validators.cron.x__validate_cron_item__mutmut_27
+# validators.cron.x__validate_cron_item__mutmut_27: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -12,7 +12,7 @@
+ 
+     if "-" in base:
+         parts = base.split("-")
+-        if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
++        if len(parts) != 2 or not parts[1].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+         return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
+
+### validators.cron.x__validate_cron_item__mutmut_39
+# validators.cron.x__validate_cron_item__mutmut_39: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -15,7 +15,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start < max_val and min_val <= end <= max_val and start <= end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+### validators.cron.x__validate_cron_item__mutmut_40
+# validators.cron.x__validate_cron_item__mutmut_40: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -15,7 +15,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start <= max_val and min_val < end <= max_val and start <= end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+### validators.cron.x__validate_cron_item__mutmut_42
+# validators.cron.x__validate_cron_item__mutmut_42: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -15,7 +15,7 @@
+         if len(parts) != 2 or not parts[0].isdecimal() or not parts[1].isdecimal():
+             return False
+         start, end = int(parts[0]), int(parts[1])
+-        return min_val <= start <= max_val and min_val <= end <= max_val and start <= end
++        return min_val <= start <= max_val and min_val <= end <= max_val and start < end
+ 
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+
+### validators.cron.x__validate_cron_item__mutmut_46
+# validators.cron.x__validate_cron_item__mutmut_46: survived
+--- src/validators/cron.py
++++ src/validators/cron.py
+@@ -20,4 +20,4 @@
+     if base.isdecimal():
+         return min_val <= int(base) <= max_val
+ 
+-    return False
++    return True
+
+### validators.url.x__validate_scheme__mutmut_2
+# validators.url.x__validate_scheme__mutmut_2: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -20,6 +20,6 @@
+             "telnet",
+         }
+         # fmt: on
+-        if value
++        if (value) or True
+         else False
+     )
+
+### validators.url.x__validate_scheme__mutmut_8
+# validators.url.x__validate_scheme__mutmut_8: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -7,7 +7,7 @@
+         in {
+             "file",
+             "ftp",
+-            "ftps",
++            "XXftpsXX",
+             "git",
+             "http",
+             "https",
+
+### validators.url.x__validate_scheme__mutmut_9
+# validators.url.x__validate_scheme__mutmut_9: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -7,7 +7,7 @@
+         in {
+             "file",
+             "ftp",
+-            "ftps",
++            "FTPS",
+             "git",
+             "http",
+             "https",
+
+### validators.url.x__validate_scheme__mutmut_10
+# validators.url.x__validate_scheme__mutmut_10: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -8,7 +8,7 @@
+             "file",
+             "ftp",
+             "ftps",
+-            "git",
++            "XXgitXX",
+             "http",
+             "https",
+             "irc",
+
+### validators.url.x__validate_scheme__mutmut_11
+# validators.url.x__validate_scheme__mutmut_11: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -8,7 +8,7 @@
+             "file",
+             "ftp",
+             "ftps",
+-            "git",
++            "GIT",
+             "http",
+             "https",
+             "irc",
+
+### validators.url.x__validate_scheme__mutmut_16
+# validators.url.x__validate_scheme__mutmut_16: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -11,7 +11,7 @@
+             "git",
+             "http",
+             "https",
+-            "irc",
++            "XXircXX",
+             "rtmp",
+             "rtmps",
+             "rtsp",
+
+### validators.url.x__validate_scheme__mutmut_17
+# validators.url.x__validate_scheme__mutmut_17: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -11,7 +11,7 @@
+             "git",
+             "http",
+             "https",
+-            "irc",
++            "IRC",
+             "rtmp",
+             "rtmps",
+             "rtsp",
+
+### validators.url.x__validate_scheme__mutmut_18
+# validators.url.x__validate_scheme__mutmut_18: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -12,7 +12,7 @@
+             "http",
+             "https",
+             "irc",
+-            "rtmp",
++            "XXrtmpXX",
+             "rtmps",
+             "rtsp",
+             "sftp",
+
+### validators.url.x__validate_scheme__mutmut_19
+# validators.url.x__validate_scheme__mutmut_19: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -12,7 +12,7 @@
+             "http",
+             "https",
+             "irc",
+-            "rtmp",
++            "RTMP",
+             "rtmps",
+             "rtsp",
+             "sftp",
+
+### validators.url.x__validate_scheme__mutmut_20
+# validators.url.x__validate_scheme__mutmut_20: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             "https",
+             "irc",
+             "rtmp",
+-            "rtmps",
++            "XXrtmpsXX",
+             "rtsp",
+             "sftp",
+             "ssh",
+
+### validators.url.x__validate_scheme__mutmut_21
+# validators.url.x__validate_scheme__mutmut_21: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             "https",
+             "irc",
+             "rtmp",
+-            "rtmps",
++            "RTMPS",
+             "rtsp",
+             "sftp",
+             "ssh",
+
+### validators.url.x__validate_scheme__mutmut_22
+# validators.url.x__validate_scheme__mutmut_22: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -14,7 +14,7 @@
+             "irc",
+             "rtmp",
+             "rtmps",
+-            "rtsp",
++            "XXrtspXX",
+             "sftp",
+             "ssh",
+             "telnet",
+
+### validators.url.x__validate_scheme__mutmut_23
+# validators.url.x__validate_scheme__mutmut_23: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -14,7 +14,7 @@
+             "irc",
+             "rtmp",
+             "rtmps",
+-            "rtsp",
++            "RTSP",
+             "sftp",
+             "ssh",
+             "telnet",
+
+### validators.url.x__validate_scheme__mutmut_24
+# validators.url.x__validate_scheme__mutmut_24: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -15,7 +15,7 @@
+             "rtmp",
+             "rtmps",
+             "rtsp",
+-            "sftp",
++            "XXsftpXX",
+             "ssh",
+             "telnet",
+         }
+
+### validators.url.x__validate_scheme__mutmut_25
+# validators.url.x__validate_scheme__mutmut_25: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -15,7 +15,7 @@
+             "rtmp",
+             "rtmps",
+             "rtsp",
+-            "sftp",
++            "SFTP",
+             "ssh",
+             "telnet",
+         }
+
+### validators.url.x__validate_scheme__mutmut_26
+# validators.url.x__validate_scheme__mutmut_26: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -16,7 +16,7 @@
+             "rtmps",
+             "rtsp",
+             "sftp",
+-            "ssh",
++            "XXsshXX",
+             "telnet",
+         }
+         # fmt: on
+
+### validators.url.x__validate_scheme__mutmut_27
+# validators.url.x__validate_scheme__mutmut_27: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -16,7 +16,7 @@
+             "rtmps",
+             "rtsp",
+             "sftp",
+-            "ssh",
++            "SSH",
+             "telnet",
+         }
+         # fmt: on
+
+### validators.url.x__validate_scheme__mutmut_28
+# validators.url.x__validate_scheme__mutmut_28: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -17,7 +17,7 @@
+             "rtsp",
+             "sftp",
+             "ssh",
+-            "telnet",
++            "XXtelnetXX",
+         }
+         # fmt: on
+         if value
+
+### validators.url.x__validate_scheme__mutmut_29
+# validators.url.x__validate_scheme__mutmut_29: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -17,7 +17,7 @@
+             "rtsp",
+             "sftp",
+             "ssh",
+-            "telnet",
++            "TELNET",
+         }
+         # fmt: on
+         if value
+
+### validators.url.x__validate_scheme__mutmut_30
+# validators.url.x__validate_scheme__mutmut_30: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -21,5 +21,5 @@
+         }
+         # fmt: on
+         if value
+-        else False
++        else True
+     )
+
+### validators.url.x__confirm_ipv6_skip__mutmut_2
+# validators.url.x__confirm_ipv6_skip__mutmut_2: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -1,3 +1,3 @@
+ def _confirm_ipv6_skip(value: str, skip_ipv6_addr: bool):
+     """Confirm skip IPv6 check."""
+-    return skip_ipv6_addr or value.count(":") < 2 or not value.startswith("[")
++    return skip_ipv6_addr and value.count(":") < 2 or not value.startswith("[")
+
+### validators.url.x__validate_auth_segment__mutmut_1
+# validators.url.x__validate_auth_segment__mutmut_1: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -1,6 +1,6 @@
+ def _validate_auth_segment(value: str):
+     """Validate authentication segment."""
+-    if not value:
++    if value:
+         return True
+     if (colon_count := value.count(":")) > 1:
+         # everything before @ is then considered as a username
+
+### validators.url.x__validate_auth_segment__mutmut_2
+# validators.url.x__validate_auth_segment__mutmut_2: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -1,7 +1,7 @@
+ def _validate_auth_segment(value: str):
+     """Validate authentication segment."""
+     if not value:
+-        return True
++        return False
+     if (colon_count := value.count(":")) > 1:
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+
+### validators.url.x__validate_auth_segment__mutmut_4
+# validators.url.x__validate_auth_segment__mutmut_4: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -2,7 +2,7 @@
+     """Validate authentication segment."""
+     if not value:
+         return True
+-    if (colon_count := value.count(":")) > 1:
++    if (colon_count := value.count("XX:XX")) > 1:
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+         return _username_regex().match(unquote(value))
+
+### validators.url.x__validate_auth_segment__mutmut_5
+# validators.url.x__validate_auth_segment__mutmut_5: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -2,7 +2,7 @@
+     """Validate authentication segment."""
+     if not value:
+         return True
+-    if (colon_count := value.count(":")) > 1:
++    if (colon_count := value.count(":")) >= 1:
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+         return _username_regex().match(unquote(value))
+
+### validators.url.x__validate_auth_segment__mutmut_6
+# validators.url.x__validate_auth_segment__mutmut_6: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -2,7 +2,7 @@
+     """Validate authentication segment."""
+     if not value:
+         return True
+-    if (colon_count := value.count(":")) > 1:
++    if (colon_count := value.count(":")) > 2:
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+         return _username_regex().match(unquote(value))
+
+### validators.url.x__validate_auth_segment__mutmut_9
+# validators.url.x__validate_auth_segment__mutmut_9: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -6,7 +6,7 @@
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+         return _username_regex().match(unquote(value))
+-    if colon_count < 1:
++    if colon_count <= 1:
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+
+### validators.url.x__validate_auth_segment__mutmut_10
+# validators.url.x__validate_auth_segment__mutmut_10: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -6,7 +6,7 @@
+         # everything before @ is then considered as a username
+         # this is a bad practice, but syntactically valid URL
+         return _username_regex().match(unquote(value))
+-    if colon_count < 1:
++    if colon_count < 2:
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+
+### validators.url.x__validate_auth_segment__mutmut_16
+# validators.url.x__validate_auth_segment__mutmut_16: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -8,7 +8,7 @@
+         return _username_regex().match(unquote(value))
+     if colon_count < 1:
+         return _username_regex().match(value)
+-    username, password = value.rsplit(":", 1)
++    username, password = value.rsplit(":", )
+     return _username_regex().match(username) and all(
+         char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_17
+# validators.url.x__validate_auth_segment__mutmut_17: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -8,7 +8,7 @@
+         return _username_regex().match(unquote(value))
+     if colon_count < 1:
+         return _username_regex().match(value)
+-    username, password = value.rsplit(":", 1)
++    username, password = value.split(":", 1)
+     return _username_regex().match(username) and all(
+         char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_19
+# validators.url.x__validate_auth_segment__mutmut_19: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -8,7 +8,7 @@
+         return _username_regex().match(unquote(value))
+     if colon_count < 1:
+         return _username_regex().match(value)
+-    username, password = value.rsplit(":", 1)
++    username, password = value.rsplit(":", 2)
+     return _username_regex().match(username) and all(
+         char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_20
+# validators.url.x__validate_auth_segment__mutmut_20: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -9,6 +9,6 @@
+     if colon_count < 1:
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+-    return _username_regex().match(username) and all(
++    return _username_regex().match(username) or all(
+         char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_24
+# validators.url.x__validate_auth_segment__mutmut_24: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,5 +10,5 @@
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+-        char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
++        char_to_avoid not in password for char_to_avoid in ("XX/XX", "?", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_25
+# validators.url.x__validate_auth_segment__mutmut_25: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,5 +10,5 @@
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+-        char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
++        char_to_avoid not in password for char_to_avoid in ("/", "XX?XX", "#", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_26
+# validators.url.x__validate_auth_segment__mutmut_26: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,5 +10,5 @@
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+-        char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
++        char_to_avoid not in password for char_to_avoid in ("/", "?", "XX#XX", "@")
+     )
+
+### validators.url.x__validate_auth_segment__mutmut_27
+# validators.url.x__validate_auth_segment__mutmut_27: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,5 +10,5 @@
+         return _username_regex().match(value)
+     username, password = value.rsplit(":", 1)
+     return _username_regex().match(username) and all(
+-        char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "@")
++        char_to_avoid not in password for char_to_avoid in ("/", "?", "#", "XX@XX")
+     )
+
+### validators.url.x__validate_netloc__mutmut_1
+# validators.url.x__validate_netloc__mutmut_1: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,7 +10,7 @@
+     rfc_2782: bool,
+ ):
+     """Validate netloc."""
+-    if not value or value.count("@") > 1:
++    if not value and value.count("@") > 1:
+         return False
+     if value.count("@") < 1:
+         return hostname(
+
+### validators.url.x__validate_netloc__mutmut_4
+# validators.url.x__validate_netloc__mutmut_4: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,7 +10,7 @@
+     rfc_2782: bool,
+ ):
+     """Validate netloc."""
+-    if not value or value.count("@") > 1:
++    if not value or value.count("XX@XX") > 1:
+         return False
+     if value.count("@") < 1:
+         return hostname(
+
+### validators.url.x__validate_netloc__mutmut_6
+# validators.url.x__validate_netloc__mutmut_6: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,7 +10,7 @@
+     rfc_2782: bool,
+ ):
+     """Validate netloc."""
+-    if not value or value.count("@") > 1:
++    if not value or value.count("@") > 2:
+         return False
+     if value.count("@") < 1:
+         return hostname(
+
+### validators.url.x__validate_netloc__mutmut_14
+# validators.url.x__validate_netloc__mutmut_14: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -20,7 +20,7 @@
+                 else value.lstrip("[").replace("]", "", 1)
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+-            skip_ipv4_addr=skip_ipv4_addr,
++            skip_ipv4_addr=None,
+             may_have_port=may_have_port,
+             maybe_simple=simple_host,
+             consider_tld=consider_tld,
+
+### validators.url.x__validate_netloc__mutmut_16
+# validators.url.x__validate_netloc__mutmut_16: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -22,7 +22,7 @@
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+             may_have_port=may_have_port,
+-            maybe_simple=simple_host,
++            maybe_simple=None,
+             consider_tld=consider_tld,
+             private=private,
+             rfc_1034=rfc_1034,
+
+### validators.url.x__validate_netloc__mutmut_19
+# validators.url.x__validate_netloc__mutmut_19: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -25,7 +25,7 @@
+             maybe_simple=simple_host,
+             consider_tld=consider_tld,
+             private=private,
+-            rfc_1034=rfc_1034,
++            rfc_1034=None,
+             rfc_2782=rfc_2782,
+         )
+     basic_auth, host = value.rsplit("@", 1)
+
+### validators.url.x__validate_netloc__mutmut_20
+# validators.url.x__validate_netloc__mutmut_20: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -26,7 +26,7 @@
+             consider_tld=consider_tld,
+             private=private,
+             rfc_1034=rfc_1034,
+-            rfc_2782=rfc_2782,
++            rfc_2782=None,
+         )
+     basic_auth, host = value.rsplit("@", 1)
+     return hostname(
+
+### validators.url.x__validate_netloc__mutmut_23
+# validators.url.x__validate_netloc__mutmut_23: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -20,7 +20,6 @@
+                 else value.lstrip("[").replace("]", "", 1)
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+-            skip_ipv4_addr=skip_ipv4_addr,
+             may_have_port=may_have_port,
+             maybe_simple=simple_host,
+             consider_tld=consider_tld,
+
+### validators.url.x__validate_netloc__mutmut_24
+# validators.url.x__validate_netloc__mutmut_24: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -21,7 +21,6 @@
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+-            may_have_port=may_have_port,
+             maybe_simple=simple_host,
+             consider_tld=consider_tld,
+             private=private,
+
+### validators.url.x__validate_netloc__mutmut_25
+# validators.url.x__validate_netloc__mutmut_25: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -22,7 +22,6 @@
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+             may_have_port=may_have_port,
+-            maybe_simple=simple_host,
+             consider_tld=consider_tld,
+             private=private,
+             rfc_1034=rfc_1034,
+
+### validators.url.x__validate_netloc__mutmut_28
+# validators.url.x__validate_netloc__mutmut_28: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -25,7 +25,6 @@
+             maybe_simple=simple_host,
+             consider_tld=consider_tld,
+             private=private,
+-            rfc_1034=rfc_1034,
+             rfc_2782=rfc_2782,
+         )
+     basic_auth, host = value.rsplit("@", 1)
+
+### validators.url.x__validate_netloc__mutmut_29
+# validators.url.x__validate_netloc__mutmut_29: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -26,8 +26,7 @@
+             consider_tld=consider_tld,
+             private=private,
+             rfc_1034=rfc_1034,
+-            rfc_2782=rfc_2782,
+-        )
++            )
+     basic_auth, host = value.rsplit("@", 1)
+     return hostname(
+         (
+
+### validators.url.x__validate_netloc__mutmut_34
+# validators.url.x__validate_netloc__mutmut_34: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -16,7 +16,7 @@
+         return hostname(
+             (
+                 value
+-                if _confirm_ipv6_skip(value, skip_ipv6_addr) or "]:" in value
++                if _confirm_ipv6_skip(value, None) or "]:" in value
+                 else value.lstrip("[").replace("]", "", 1)
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_44
+# validators.url.x__validate_netloc__mutmut_44: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -17,7 +17,7 @@
+             (
+                 value
+                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or "]:" in value
+-                else value.lstrip("[").replace("]", "", 1)
++                else value.lstrip("[").replace("]", "", )
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_47
+# validators.url.x__validate_netloc__mutmut_47: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -17,7 +17,7 @@
+             (
+                 value
+                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or "]:" in value
+-                else value.lstrip("[").replace("]", "", 1)
++                else value.lstrip("XX[XX").replace("]", "", 1)
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_50
+# validators.url.x__validate_netloc__mutmut_50: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -17,7 +17,7 @@
+             (
+                 value
+                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or "]:" in value
+-                else value.lstrip("[").replace("]", "", 1)
++                else value.lstrip("[").replace("]", "", 2)
+             ),
+             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
+             skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_52
+# validators.url.x__validate_netloc__mutmut_52: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -19,7 +19,7 @@
+                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or "]:" in value
+                 else value.lstrip("[").replace("]", "", 1)
+             ),
+-            skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),
++            skip_ipv6_addr=_confirm_ipv6_skip(value, None),
+             skip_ipv4_addr=skip_ipv4_addr,
+             may_have_port=may_have_port,
+             maybe_simple=simple_host,
+
+### validators.url.x__validate_netloc__mutmut_59
+# validators.url.x__validate_netloc__mutmut_59: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -28,7 +28,7 @@
+             rfc_1034=rfc_1034,
+             rfc_2782=rfc_2782,
+         )
+-    basic_auth, host = value.rsplit("@", 1)
++    basic_auth, host = value.rsplit("@", )
+     return hostname(
+         (
+             host
+
+### validators.url.x__validate_netloc__mutmut_60
+# validators.url.x__validate_netloc__mutmut_60: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -28,7 +28,7 @@
+             rfc_1034=rfc_1034,
+             rfc_2782=rfc_2782,
+         )
+-    basic_auth, host = value.rsplit("@", 1)
++    basic_auth, host = value.split("@", 1)
+     return hostname(
+         (
+             host
+
+### validators.url.x__validate_netloc__mutmut_62
+# validators.url.x__validate_netloc__mutmut_62: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -28,7 +28,7 @@
+             rfc_1034=rfc_1034,
+             rfc_2782=rfc_2782,
+         )
+-    basic_auth, host = value.rsplit("@", 1)
++    basic_auth, host = value.rsplit("@", 2)
+     return hostname(
+         (
+             host
+
+### validators.url.x__validate_netloc__mutmut_65
+# validators.url.x__validate_netloc__mutmut_65: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -35,7 +35,7 @@
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+-        skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
++        skip_ipv6_addr=None,
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+
+### validators.url.x__validate_netloc__mutmut_66
+# validators.url.x__validate_netloc__mutmut_66: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -36,7 +36,7 @@
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+-        skip_ipv4_addr=skip_ipv4_addr,
++        skip_ipv4_addr=None,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+         consider_tld=consider_tld,
+
+### validators.url.x__validate_netloc__mutmut_68
+# validators.url.x__validate_netloc__mutmut_68: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -38,7 +38,7 @@
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+-        maybe_simple=simple_host,
++        maybe_simple=None,
+         consider_tld=consider_tld,
+         private=private,
+         rfc_1034=rfc_1034,
+
+### validators.url.x__validate_netloc__mutmut_69
+# validators.url.x__validate_netloc__mutmut_69: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -39,7 +39,7 @@
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+-        consider_tld=consider_tld,
++        consider_tld=None,
+         private=private,
+         rfc_1034=rfc_1034,
+         rfc_2782=rfc_2782,
+
+### validators.url.x__validate_netloc__mutmut_71
+# validators.url.x__validate_netloc__mutmut_71: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -41,6 +41,6 @@
+         maybe_simple=simple_host,
+         consider_tld=consider_tld,
+         private=private,
+-        rfc_1034=rfc_1034,
++        rfc_1034=None,
+         rfc_2782=rfc_2782,
+     ) and _validate_auth_segment(basic_auth)
+
+### validators.url.x__validate_netloc__mutmut_72
+# validators.url.x__validate_netloc__mutmut_72: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -42,5 +42,5 @@
+         consider_tld=consider_tld,
+         private=private,
+         rfc_1034=rfc_1034,
+-        rfc_2782=rfc_2782,
++        rfc_2782=None,
+     ) and _validate_auth_segment(basic_auth)
+
+### validators.url.x__validate_netloc__mutmut_74
+# validators.url.x__validate_netloc__mutmut_74: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -35,7 +35,6 @@
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+-        skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+
+### validators.url.x__validate_netloc__mutmut_75
+# validators.url.x__validate_netloc__mutmut_75: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -36,7 +36,6 @@
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+-        skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+         consider_tld=consider_tld,
+
+### validators.url.x__validate_netloc__mutmut_76
+# validators.url.x__validate_netloc__mutmut_76: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -37,7 +37,6 @@
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+-        may_have_port=may_have_port,
+         maybe_simple=simple_host,
+         consider_tld=consider_tld,
+         private=private,
+
+### validators.url.x__validate_netloc__mutmut_77
+# validators.url.x__validate_netloc__mutmut_77: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -38,7 +38,6 @@
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+-        maybe_simple=simple_host,
+         consider_tld=consider_tld,
+         private=private,
+         rfc_1034=rfc_1034,
+
+### validators.url.x__validate_netloc__mutmut_78
+# validators.url.x__validate_netloc__mutmut_78: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -39,7 +39,6 @@
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+-        consider_tld=consider_tld,
+         private=private,
+         rfc_1034=rfc_1034,
+         rfc_2782=rfc_2782,
+
+### validators.url.x__validate_netloc__mutmut_80
+# validators.url.x__validate_netloc__mutmut_80: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -41,6 +41,5 @@
+         maybe_simple=simple_host,
+         consider_tld=consider_tld,
+         private=private,
+-        rfc_1034=rfc_1034,
+         rfc_2782=rfc_2782,
+     ) and _validate_auth_segment(basic_auth)
+
+### validators.url.x__validate_netloc__mutmut_81
+# validators.url.x__validate_netloc__mutmut_81: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -42,5 +42,4 @@
+         consider_tld=consider_tld,
+         private=private,
+         rfc_1034=rfc_1034,
+-        rfc_2782=rfc_2782,
+-    ) and _validate_auth_segment(basic_auth)
++        ) and _validate_auth_segment(basic_auth)
+
+### validators.url.x__validate_netloc__mutmut_82
+# validators.url.x__validate_netloc__mutmut_82: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if (_confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value) and False
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_83
+# validators.url.x__validate_netloc__mutmut_83: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if (_confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value) or True
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_84
+# validators.url.x__validate_netloc__mutmut_84: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if _confirm_ipv6_skip(host, skip_ipv6_addr) and "]:" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_86
+# validators.url.x__validate_netloc__mutmut_86: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if _confirm_ipv6_skip(host, None) or "]:" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_89
+# validators.url.x__validate_netloc__mutmut_89: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "XX]:XX" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_90
+# validators.url.x__validate_netloc__mutmut_90: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -32,7 +32,7 @@
+     return hostname(
+         (
+             host
+-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
++            if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" not in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+
+### validators.url.x__validate_netloc__mutmut_91
+# validators.url.x__validate_netloc__mutmut_91: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace(None, "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_92
+# validators.url.x__validate_netloc__mutmut_92: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", None, 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_93
+# validators.url.x__validate_netloc__mutmut_93: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", "", None)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_94
+# validators.url.x__validate_netloc__mutmut_94: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_95
+# validators.url.x__validate_netloc__mutmut_95: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_96
+# validators.url.x__validate_netloc__mutmut_96: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", "", )
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_97
+# validators.url.x__validate_netloc__mutmut_97: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip(None).replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_98
+# validators.url.x__validate_netloc__mutmut_98: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.rstrip("[").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_99
+# validators.url.x__validate_netloc__mutmut_99: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("XX[XX").replace("]", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_100
+# validators.url.x__validate_netloc__mutmut_100: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("XX]XX", "", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_101
+# validators.url.x__validate_netloc__mutmut_101: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", "XXXX", 1)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_102
+# validators.url.x__validate_netloc__mutmut_102: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -33,7 +33,7 @@
+         (
+             host
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+-            else host.lstrip("[").replace("]", "", 1)
++            else host.lstrip("[").replace("]", "", 2)
+         ),
+         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
+         skip_ipv4_addr=skip_ipv4_addr,
+
+### validators.url.x__validate_netloc__mutmut_104
+# validators.url.x__validate_netloc__mutmut_104: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -35,7 +35,7 @@
+             if _confirm_ipv6_skip(host, skip_ipv6_addr) or "]:" in value
+             else host.lstrip("[").replace("]", "", 1)
+         ),
+-        skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),
++        skip_ipv6_addr=_confirm_ipv6_skip(host, None),
+         skip_ipv4_addr=skip_ipv4_addr,
+         may_have_port=may_have_port,
+         maybe_simple=simple_host,
+
+### validators.url.x__validate_netloc__mutmut_107
+# validators.url.x__validate_netloc__mutmut_107: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -43,4 +43,4 @@
+         private=private,
+         rfc_1034=rfc_1034,
+         rfc_2782=rfc_2782,
+-    ) and _validate_auth_segment(basic_auth)
++    ) and _validate_auth_segment(None)
+
+### validators.url.x__validate_optionals__mutmut_3
+# validators.url.x__validate_optionals__mutmut_3: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -2,7 +2,7 @@
+     """Validate path query and fragments."""
+     optional_segments = True
+     if path:
+-        optional_segments &= bool(_path_regex().match(path))
++        optional_segments = bool(_path_regex().match(path))
+     try:
+         if (
+             query
+
+### validators.url.x__validate_optionals__mutmut_14
+# validators.url.x__validate_optionals__mutmut_14: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -7,7 +7,7 @@
+         if (
+             query
+             # ref: https://github.com/python/cpython/issues/117109
+-            and parse_qs(query, strict_parsing=strict_query, separator="&")
++            and parse_qs(query, strict_parsing=strict_query, )
+             and parse_qs(query, strict_parsing=strict_query, separator=";")
+         ):
+             optional_segments &= True
+
+### validators.url.x__validate_optionals__mutmut_23
+# validators.url.x__validate_optionals__mutmut_23: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,7 +10,7 @@
+             and parse_qs(query, strict_parsing=strict_query, separator="&")
+             and parse_qs(query, strict_parsing=strict_query, separator=";")
+         ):
+-            optional_segments &= True
++            optional_segments = True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+         if query and parse_qs(query, strict_parsing=strict_query):
+
+### validators.url.x__validate_optionals__mutmut_24
+# validators.url.x__validate_optionals__mutmut_24: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -10,7 +10,7 @@
+             and parse_qs(query, strict_parsing=strict_query, separator="&")
+             and parse_qs(query, strict_parsing=strict_query, separator=";")
+         ):
+-            optional_segments &= True
++            optional_segments |= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+         if query and parse_qs(query, strict_parsing=strict_query):
+
+### validators.url.x__validate_optionals__mutmut_26
+# validators.url.x__validate_optionals__mutmut_26: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             optional_segments &= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+-        if query and parse_qs(query, strict_parsing=strict_query):
++        if query or parse_qs(query, strict_parsing=strict_query):
+             optional_segments &= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+
+### validators.url.x__validate_optionals__mutmut_27
+# validators.url.x__validate_optionals__mutmut_27: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             optional_segments &= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+-        if query and parse_qs(query, strict_parsing=strict_query):
++        if query and parse_qs(None, strict_parsing=strict_query):
+             optional_segments &= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+
+### validators.url.x__validate_optionals__mutmut_28
+# validators.url.x__validate_optionals__mutmut_28: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             optional_segments &= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+-        if query and parse_qs(query, strict_parsing=strict_query):
++        if query and parse_qs(query, strict_parsing=None):
+             optional_segments &= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+
+### validators.url.x__validate_optionals__mutmut_29
+# validators.url.x__validate_optionals__mutmut_29: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             optional_segments &= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+-        if query and parse_qs(query, strict_parsing=strict_query):
++        if query and parse_qs(strict_parsing=strict_query):
+             optional_segments &= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+
+### validators.url.x__validate_optionals__mutmut_30
+# validators.url.x__validate_optionals__mutmut_30: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -13,7 +13,7 @@
+             optional_segments &= True
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+-        if query and parse_qs(query, strict_parsing=strict_query):
++        if query and parse_qs(query, ):
+             optional_segments &= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+
+### validators.url.x__validate_optionals__mutmut_31
+# validators.url.x__validate_optionals__mutmut_31: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -14,7 +14,7 @@
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+         if query and parse_qs(query, strict_parsing=strict_query):
+-            optional_segments &= True
++            optional_segments = True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+
+### validators.url.x__validate_optionals__mutmut_32
+# validators.url.x__validate_optionals__mutmut_32: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -14,7 +14,7 @@
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+         if query and parse_qs(query, strict_parsing=strict_query):
+-            optional_segments &= True
++            optional_segments |= True
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+
+### validators.url.x__validate_optionals__mutmut_33
+# validators.url.x__validate_optionals__mutmut_33: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -14,7 +14,7 @@
+     except TypeError:
+         # for Python < v3.9.2 (official v3.10)
+         if query and parse_qs(query, strict_parsing=strict_query):
+-            optional_segments &= True
++            optional_segments &= False
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+
+### validators.url.x__validate_optionals__mutmut_34
+# validators.url.x__validate_optionals__mutmut_34: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -18,7 +18,7 @@
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+-        optional_segments &= bool(
++        optional_segments = bool(
+             re.fullmatch(r"[0-9a-z?/:@\-._~%!$&'()*+,;=#]*", fragment, re.IGNORECASE)
+         )
+     return optional_segments
+
+### validators.url.x__validate_optionals__mutmut_35
+# validators.url.x__validate_optionals__mutmut_35: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -18,7 +18,7 @@
+     if fragment:
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+-        optional_segments &= bool(
++        optional_segments |= bool(
+             re.fullmatch(r"[0-9a-z?/:@\-._~%!$&'()*+,;=#]*", fragment, re.IGNORECASE)
+         )
+     return optional_segments
+
+### validators.url.x__validate_optionals__mutmut_44
+# validators.url.x__validate_optionals__mutmut_44: survived
+--- src/validators/url.py
++++ src/validators/url.py
+@@ -19,6 +19,6 @@
+         # See RFC3986 Section 3.5 Fragment for allowed characters
+         # Adding "#", see https://github.com/python-validators/validators/issues/403
+         optional_segments &= bool(
+-            re.fullmatch(r"[0-9a-z?/:@\-._~%!$&'()*+,;=#]*", fragment, re.IGNORECASE)
++            re.fullmatch(r"[0-9A-Z?/:@\-._~%!$&'()*+,;=#]*", fragment, re.IGNORECASE)
+         )
+     return optional_segments
+
+### validators.ip_address.x__check_private_ip__mutmut_16
+# validators.ip_address.x__check_private_ip__mutmut_16: survived
+--- src/validators/ip_address.py
++++ src/validators/ip_address.py
+@@ -12,7 +12,7 @@
+                 "0.0.0.0",  # loopback #nosec
+             }
+         )
+-        or re.match(r"^172\.(?:1[6-9]|2\d|3[0-1])\.", value)  # private
++        or re.match(r"XX^172\.(?:1[6-9]|2\d|3[0-1])\.XX", value)  # private
+         or re.match(r"^(?:22[4-9]|23[0-9]|24[0-9]|25[0-5])\.", value)  # broadcast
+     ):
+         return is_private
+

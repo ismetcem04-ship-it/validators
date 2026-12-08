@@ -1,0 +1,224 @@
+### mutant 6
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -16,7 +16,7 @@
+     ipv6_address: bool = False,
+     ipv4_address: bool = False,
+     simple_host: bool = False,
+-    rfc_1034: bool = False,
++    rfc_1034: bool = True,
+     rfc_2782: bool = False,
+ ):
+     """Validate an email address.
+
+
+### mutant 7
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -17,7 +17,7 @@
+     ipv4_address: bool = False,
+     simple_host: bool = False,
+     rfc_1034: bool = False,
+-    rfc_2782: bool = False,
++    rfc_2782: bool = True,
+ ):
+     """Validate an email address.
+ 
+
+
+### mutant 15
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -58,7 +58,7 @@
+     if not value or value.count("@") != 1:
+         return False
+ 
+-    username_part, domain_part = value.rsplit("@", 1)
++    username_part, domain_part = value.rsplit("@", 2)
+ 
+     if len(username_part) > 64 or len(domain_part) > 253:
+         # ref: RFC 1034 and 5231
+
+
+### mutant 17
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -60,7 +60,7 @@
+ 
+     username_part, domain_part = value.rsplit("@", 1)
+ 
+-    if len(username_part) > 64 or len(domain_part) > 253:
++    if len(username_part) >= 64 or len(domain_part) > 253:
+         # ref: RFC 1034 and 5231
+         return False
+ 
+
+
+### mutant 19
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -60,7 +60,7 @@
+ 
+     username_part, domain_part = value.rsplit("@", 1)
+ 
+-    if len(username_part) > 64 or len(domain_part) > 253:
++    if len(username_part) > 64 or len(domain_part) >= 253:
+         # ref: RFC 1034 and 5231
+         return False
+ 
+
+
+### mutant 20
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -60,7 +60,7 @@
+ 
+     username_part, domain_part = value.rsplit("@", 1)
+ 
+-    if len(username_part) > 64 or len(domain_part) > 253:
++    if len(username_part) > 64 or len(domain_part) > 254:
+         # ref: RFC 1034 and 5231
+         return False
+ 
+
+
+### mutant 23
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -64,7 +64,7 @@
+         # ref: RFC 1034 and 5231
+         return False
+ 
+-    if ipv6_address or ipv4_address:
++    if ipv6_address and ipv4_address:
+         if domain_part.startswith("[") and domain_part.endswith("]"):
+             # ref: RFC 5321
+             domain_part = domain_part.lstrip("[").rstrip("]")
+
+
+### mutant 24
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -65,7 +65,7 @@
+         return False
+ 
+     if ipv6_address or ipv4_address:
+-        if domain_part.startswith("[") and domain_part.endswith("]"):
++        if domain_part.startswith("XX[XX") and domain_part.endswith("]"):
+             # ref: RFC 5321
+             domain_part = domain_part.lstrip("[").rstrip("]")
+         else:
+
+
+### mutant 25
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -65,7 +65,7 @@
+         return False
+ 
+     if ipv6_address or ipv4_address:
+-        if domain_part.startswith("[") and domain_part.endswith("]"):
++        if domain_part.startswith("[") and domain_part.endswith("XX]XX"):
+             # ref: RFC 5321
+             domain_part = domain_part.lstrip("[").rstrip("]")
+         else:
+
+
+### mutant 26
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -65,7 +65,7 @@
+         return False
+ 
+     if ipv6_address or ipv4_address:
+-        if domain_part.startswith("[") and domain_part.endswith("]"):
++        if domain_part.startswith("[") or domain_part.endswith("]"):
+             # ref: RFC 5321
+             domain_part = domain_part.lstrip("[").rstrip("]")
+         else:
+
+
+### mutant 27
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -67,7 +67,7 @@
+     if ipv6_address or ipv4_address:
+         if domain_part.startswith("[") and domain_part.endswith("]"):
+             # ref: RFC 5321
+-            domain_part = domain_part.lstrip("[").rstrip("]")
++            domain_part = domain_part.lstrip("XX[XX").rstrip("]")
+         else:
+             return False
+ 
+
+
+### mutant 28
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -67,7 +67,7 @@
+     if ipv6_address or ipv4_address:
+         if domain_part.startswith("[") and domain_part.endswith("]"):
+             # ref: RFC 5321
+-            domain_part = domain_part.lstrip("[").rstrip("]")
++            domain_part = domain_part.lstrip("[").rstrip("XX]XX")
+         else:
+             return False
+ 
+
+
+### mutant 29
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -67,7 +67,7 @@
+     if ipv6_address or ipv4_address:
+         if domain_part.startswith("[") and domain_part.endswith("]"):
+             # ref: RFC 5321
+-            domain_part = domain_part.lstrip("[").rstrip("]")
++            domain_part = None
+         else:
+             return False
+ 
+
+
+### mutant 30
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -69,7 +69,7 @@
+             # ref: RFC 5321
+             domain_part = domain_part.lstrip("[").rstrip("]")
+         else:
+-            return False
++            return True
+ 
+     return (
+         bool(
+
+
+### mutant 31
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -75,7 +75,7 @@
+         bool(
+             hostname(
+                 domain_part,
+-                skip_ipv6_addr=not ipv6_address,
++                skip_ipv6_addr= ipv6_address,
+                 skip_ipv4_addr=not ipv4_address,
+                 may_have_port=False,
+                 maybe_simple=simple_host,
+
+
+### mutant 33
+--- src/validators/email.py
++++ src/validators/email.py
+@@ -77,7 +77,7 @@
+                 domain_part,
+                 skip_ipv6_addr=not ipv6_address,
+                 skip_ipv4_addr=not ipv4_address,
+-                may_have_port=False,
++                may_have_port=True,
+                 maybe_simple=simple_host,
+                 rfc_1034=rfc_1034,
+                 rfc_2782=rfc_2782,
+
+

@@ -1,0 +1,14 @@
+### mutant 4
+--- src/validators/card.py
++++ src/validators/card.py
+@@ -30,7 +30,7 @@
+         (ValidationError): If `value` is an invalid generic card number.
+     """
+     if not value:
+-        return False
++        return True
+     try:
+         digits = list(map(int, value))
+         odd_sum = sum(digits[-1::-2])
+
+

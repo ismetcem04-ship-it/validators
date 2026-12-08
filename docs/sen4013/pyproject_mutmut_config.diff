@@ -1,0 +1,21 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index fad238e..05f2735 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -188,3 +188,16 @@ description = "unit tests"
+ dependency_groups = ["testing"]
+ extras = ["crypto-eth-addresses"]
+ commands = [["pytest", "."]]
++
++####################
++#  SEN4013 mutmut  #
++####################
++
++[tool.mutmut]
++source_paths = ["src/validators/"]
++only_mutate = [
++    "src/validators/iban.py", "src/validators/card.py",
++    "src/validators/cron.py", "src/validators/between.py", "src/validators/length.py",
++    "src/validators/email.py", "src/validators/ip_address.py", "src/validators/url.py",
++]
++pytest_add_cli_args_test_selection = ["tests/"]
