@@ -10,6 +10,7 @@ Empty or not exactly one `@` -> invalid; local part > 64 or domain > 253 -> inva
 the domain must be in `[...]`; local part checked by a regex (dot-atom, extended Latin, quoted-string); domain checked by `hostname()`.
 
 ### email - Equivalence classes and boundaries
+
 | ID | Class | Value | Expected | Actual |
 |---|---|---|---|---|
 | EM_V1 | Simple | a@example.com | Valid | Valid |
@@ -27,6 +28,7 @@ the domain must be in `[...]`; local part checked by a regex (dot-atom, extended
 | EM_B5 | Domain 254 | a@<254 chars> | Invalid | Invalid |
 
 ### email - Known defects (RFC 5321 / RFC 5322)
+
 | ID | Case | Value | Expected | Actual |
 |---|---|---|---|---|
 | EM_D1 | Total length 318 > 254 (RFC 5321) | a*64@<253 chars> | Invalid | **Valid** |
@@ -41,6 +43,7 @@ so only `\.` and backslash-TAB are accepted; D6 - the quoted-string character cl
 D5 and D6 were found during iteration 2 (a test written to kill a mutant failed instead).
 
 ## ipv4 / ipv6 - Equivalence classes and boundaries
+
 | Group | Cases | Result |
 |---|---|---|
 | EP ipv4 | typical, empty, 3 and 5 octets, leading zero, negative, letters, Arabic-Indic digits | all as expected |
@@ -53,6 +56,7 @@ D5 and D6 were found during iteration 2 (a test written to kill a mutant failed 
 | BVA ipv6 | 8 groups valid / 9 invalid; prefix /128 valid / /129 invalid | as expected |
 
 ### ip_address - Known defects
+
 | ID | Case | Expected | Actual |
 |---|---|---|---|
 | V4_D1 / V6_D1 | strict CIDR without prefix | Invalid with reason "IPv4/IPv6 address was expected in CIDR notation" | **Invalid, reason lost** |
@@ -66,6 +70,7 @@ Port BVA: 1 valid, 65535 valid, 65536 invalid. All as expected.
 
 ## Structural testing (branch coverage)
 Full output: `coverage_output.txt`
+
 | Module | Original tests | Our tests only | Original + ours |
 |---|---|---|---|
 | email.py | 74% (68-72: IP-literal branch never tested) | **100%** | 100% |
@@ -85,6 +90,7 @@ Workaround as before (`@validator` -> `f = validator(f)` for email, ipv4, ipv6 d
 | Iteration 2, excluding 26 equivalent / unobservable | 134 | 134 | 0 | 100% adjusted |
 
 ### Iteration 2: gaps found by surviving mutants
+
 | Surviving mutants (iteration 1) | Gap | Tests added |
 |---|---|---|
 | email defaults rfc_1034 / rfc_2782 -> True | default behaviour for trailing dot / underscore never checked | EM_M1, EM_M2 |
@@ -99,6 +105,7 @@ Workaround as before (`@validator` -> `f = validator(f)` for email, ipv4, ipv6 d
 | strings in `_check_private_ip` | 0.0.0.0 and 224-255 ranges never tested | IP_M10 - IP_M13 |
 
 ### Remaining 26 surviving mutants (equivalent or unobservable)
+
 | Mutants | Why they cannot be killed |
 |---|---|
 | ipv4/ipv6 mutmut_11-14 (8) | Change the CIDR error message, but the message is swallowed by the function (defect V4_D1/V6_D1), so it is never observable. |

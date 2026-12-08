@@ -4,6 +4,7 @@ Module: `src/validators/iban.py` | Test file: `tests/sen4013/test_iban_ours.py`
 Result: 16 passed, 2 xfailed (known defects)
 
 ## Input conditions
+
 | # | Condition | Source |
 |---|---|---|
 | C1 | Input is empty | Code |
@@ -16,6 +17,7 @@ Result: 16 passed, 2 xfailed (known defects)
 | C8 | Real country + country-specific length | ISO 13616 only (not in code) |
 
 ## Equivalence classes
+
 | ID | Class | Value | Expected | Actual |
 |---|---|---|---|---|
 | V1 | Valid IBAN (TR) | TR330006100519786457841326 | Valid | Valid |
@@ -33,6 +35,7 @@ Result: 16 passed, 2 xfailed (known defects)
 
 ## Boundary values (BBAN length, rule {11,30})
 Check digits computed so every value passes mod-97 (only length varies).
+
 | ID | BBAN length | Value | Expected | Actual |
 |---|---|---|---|---|
 | B1 | 10 | GB681111111111 | Invalid | Invalid |
@@ -71,6 +74,7 @@ Workaround, applied ONLY during the mutation run: `@validator def iban(...)` was
 The two forms are semantically identical (PEP 318). Verified: original + our tests still pass. The change was reverted after the run.
 
 ### Results
+
 | Run | Mutants | Killed | Survived | Score |
 |---|---|---|---|---|
 | Default (decorated iban() skipped) | 23 | 23 | 0 | 100% (helpers only) |
@@ -78,6 +82,7 @@ The two forms are semantically identical (PEP 318). Verified: original + our tes
 | Excluding equivalent mutants | 35 | 35 | 0 | 100% adjusted |
 
 ### Surviving mutants (both equivalent)
+
 | Mutant | Change | Why it is equivalent |
 |---|---|---|
 | x_iban__mutmut_2 | `if value` -> `if (value) or True` | Empty string still fails the regex; None raises TypeError, which the @validator wrapper converts to ValidationError. Output is identical. |

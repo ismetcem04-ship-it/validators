@@ -10,6 +10,7 @@ Result: 45 passed, 1 xfailed (known defect)
 - `length(value, min_val, max_val)`: negative bound -> ValueError with a message; otherwise `bool(between(len(value), ...))`.
 
 ## between - Equivalence classes
+
 | ID | Class | Input | Expected | Actual |
 |---|---|---|---|---|
 | BE_V1 | No bounds | 5 | Valid | Valid |
@@ -27,6 +28,7 @@ Result: 45 passed, 1 xfailed (known defect)
 | BE_I5 | Value type mismatch | "5", [1, 10] | Invalid | Invalid |
 
 ## between - Boundary values (range [5, 10])
+
 | ID | Value | Expected | Actual |
 |---|---|---|---|
 | BE_B1 | 4 (min-1) | Invalid | Invalid |
@@ -40,12 +42,14 @@ Result: 45 passed, 1 xfailed (known defect)
 | BE_B9 | min = max = 5: value 5 / 6 | Valid / Invalid | Valid / Invalid |
 
 ## between - Error handling
+
 | ID | Input | Expected reason | Actual |
 |---|---|---|---|
 | BE_E1 | 5, min 10, max 1 | "`min_val` cannot be greater than `max_val`" | as expected |
 | BE_E2 | 5, min "a", max 10 | "Comparison type mismatch" | as expected |
 
 ## length - Boundary values
+
 | ID | Input | Expected | Actual |
 |---|---|---|---|
 | LE_B1 | "ab", min 3 | Invalid | Invalid |
@@ -61,6 +65,7 @@ Result: 45 passed, 1 xfailed (known defect)
 | LE_B11 | "a", max 0 | Invalid | Invalid |
 
 Rule "bound >= 0" (BVA on the error condition):
+
 | ID | Input | Expected | Actual |
 |---|---|---|---|
 | LE_E1 | min -1 | Error: "Length cannot be negative. `min_val` is less than zero." | as expected |
@@ -69,6 +74,7 @@ Rule "bound >= 0" (BVA on the error condition):
 | LE_E4 | max 0 | No error (valid) | as expected |
 
 ## length - Equivalence classes
+
 | ID | Class | Input | Expected | Actual |
 |---|---|---|---|---|
 | LE_V1 | No bounds | "anything" | Valid | Valid |
@@ -85,6 +91,7 @@ Validation observation: `length` counts Unicode code points, not visible charact
 
 ## Structural testing (branch coverage)
 Full output: `coverage_output.txt`
+
 | Test set | between.py | length.py |
 |---|---|---|
 | Original tests | 100% | 100% |
@@ -103,6 +110,7 @@ Workaround as before: `@validator` -> `f = validator(f)` for between and length,
 Coverage shows the code was executed, not that the tests would detect a fault in it.
 
 Most important mutants that the ORIGINAL suite misses (all killed by our tests):
+
 | Mutant | Change | Meaning | Killed by |
 |---|---|---|---|
 | x_length__mutmut_20, 23 | `max_val=max_val` -> `max_val=None` / argument removed | `length()` would ignore the maximum completely and still pass the original tests | LE_B6, LE_B11 |

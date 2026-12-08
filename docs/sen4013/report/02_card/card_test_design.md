@@ -14,6 +14,7 @@ Result: 33 passed, 5 xfailed (known defects / limitations)
 Every BVA value has a correct Luhn check digit, so only the prefix or the length changes (single variable isolated).
 
 ## card_number - Equivalence classes
+
 | ID | Class | Value | Expected | Actual |
 |---|---|---|---|---|
 | CN_V1 | Valid, 16 digits | 4242424242424242 | Valid | Valid |
@@ -33,6 +34,7 @@ Every BVA value has a correct Luhn check digit, so only the prefix or the length
 Root cause of D2/D3: Python `int()` accepts any Unicode decimal digit, not only ASCII 0-9.
 
 ## visa - EP + BVA
+
 | ID | Class | Value | Expected | Actual |
 |---|---|---|---|---|
 | VI_V1 | Valid | 4242424242424242 | Valid | Valid |
@@ -47,6 +49,7 @@ Root cause of D2/D3: Python `int()` accepts any Unicode decimal digit, not only 
 Visa also issues 13- and 19-digit numbers; the library hard-codes length 16.
 
 ## mastercard - BVA on two prefix ranges
+
 | ID | Boundary | Value | Expected | Actual |
 |---|---|---|---|---|
 | MC_B1 | 50 (below 51-55) | 5000000000000009 | Invalid | Invalid |
@@ -61,6 +64,7 @@ Visa also issues 13- and 19-digit numbers; the library hard-codes length 16.
 | MC_B10 | Length 17 | 51000000000000003 | Invalid | Invalid |
 
 ## amex - BVA on prefix and length
+
 | ID | Boundary | Value | Expected | Actual |
 |---|---|---|---|---|
 | AX_B1 | Prefix 33 | 330000000000001 | Invalid | Invalid |
@@ -73,6 +77,7 @@ Visa also issues 13- and 19-digit numbers; the library hard-codes length 16.
 
 ## Structural testing (branch coverage of card.py)
 Full output: `card_coverage_output.txt`
+
 | Test set | Coverage | Missing |
 |---|---|---|
 | Original tests (tests/test_card.py) | 96% | line 33 (`return False` for empty input) |
@@ -90,6 +95,7 @@ Same workaround as iban: the 4 in-scope functions were rewritten from `@validato
 | **Our tests** | 61 | **61** | **0** | **100%** |
 
 Mutants that survived the ORIGINAL suite and are killed by OUR tests:
+
 | Mutant | Change | Killed by |
 |---|---|---|
 | x_card_number__mutmut_2 | empty input: `return False` -> `return True` | CN_I1 (empty string) |

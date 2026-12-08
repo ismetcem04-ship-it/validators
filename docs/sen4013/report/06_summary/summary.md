@@ -6,13 +6,14 @@
   (our scope covered 7 of 27 modules; out-of-scope modules unchanged)
 
 ## Results per module
+
 | Module | Our tests | Branch coverage (original -> with ours) | Mutation score (original -> ours) | Defects / limitations |
 |---|---|---|---|---|
 | iban | 16 passed, 2 xfailed | 100% -> 100% | 100% helpers only* -> 94.6% raw / 100% adjusted | 2 |
 | card | 33 passed, 5 xfailed | 96% -> 100% | 96.7% -> 100% | 5 |
 | cron | 55 passed, 4 xfailed | 90% -> 100% | 84.1% -> 97.3% (100% adjusted) | 4 |
 | between + length | 45 passed, 1 xfailed | 100% -> 100% | **51.3% -> 100%** | 1 |
-| email + ip_address | 105 passed, 8 xfailed (incl. url) | email 74% -> 100%, ip 84% -> 100% | 60.0% -> 83.8% (100% adjusted) | 7 |
+| email + ip_address | 105 passed, 8 xfailed (incl. url) | email 74% -> 100%, ip 84% -> 100% | 60.0% -> 83.8% (100% adjusted) | 8 |
 | url | (in file above) | 92% -> 95% (rest = dead code) | not measured (future work) | 0 |
 *iban: before the workaround, mutmut skipped the decorated iban() function.
 
@@ -29,6 +30,7 @@
 5. Tool limitation: mutmut skips decorated functions; workaround `f = validator(f)` (PEP 318) applied only during runs.
 
 ## Defect list (all documented with xfail(strict=True) tests)
+
 | # | Module | Defect / limitation |
 |---|---|---|
 | 1 | iban | Non-existent country code accepted (ZZ) |

@@ -14,6 +14,7 @@ Result: 55 passed, 4 xfailed (known defects / limitations)
 In BVA tests only ONE field changes; the other four fields stay `*`.
 
 ## Equivalence classes
+
 | ID | Class | Value | Expected | Actual |
 |---|---|---|---|---|
 | V1 | All wildcards | `* * * * *` | Valid | Valid |
@@ -41,6 +42,7 @@ In BVA tests only ONE field changes; the other four fields stay `*`.
 | I14 | Macro (not supported) | `@daily` | Invalid | Invalid |
 
 ## Boundary values - field limits
+
 | Field | Below min | Min | Max | Above max |
 |---|---|---|---|---|
 | minute (0-59) | (-1 = I5) | 0 Valid | 59 Valid | 60 Invalid |
@@ -51,6 +53,7 @@ In BVA tests only ONE field changes; the other four fields stay `*`.
 Extra: range end 60 (`0-60`) Invalid; range start = end (`5-5`) Valid. All actual results = expected.
 
 ## Boundary values - step (rule n >= 1)
+
 | ID | Value | Expected | Actual |
 |---|---|---|---|
 | S1 | `*/0 * * * *` | Invalid | Invalid |
@@ -60,6 +63,7 @@ Extra: range end 60 (`0-60`) Invalid; range start = end (`5-5`) Valid. All actua
 | S5 | `1-5/1 * * * *` | Valid | Valid |
 
 ## Specification conformance (crontab(5))
+
 | ID | Case | Value | Expected | Actual |
 |---|---|---|---|---|
 | D1 | Arabic-Indic digit five | `٥ * * * *` | Invalid | **Valid (DEFECT)** |
@@ -74,6 +78,7 @@ recorded as a validation finding (does the product meet the user's real need?), 
 
 ## Structural testing (branch coverage of cron.py)
 Full output: `cron_coverage_output.txt`
+
 | Test set | Coverage | Missing |
 |---|---|---|
 | Original tests (tests/test_cron.py) | 90% | 29 (non-numeric item), 56 (empty input), 70 (invalid month) |
@@ -91,6 +96,7 @@ Same workaround as iban/card: `@validator def cron` -> `cron = validator(cron)` 
 | Iteration 2, excluding 3 equivalent mutants | 110 | 110 | 0 | 100% adjusted |
 
 ### What iteration 1 missed and how iteration 2 fixed it
+
 | Surviving mutants | Change | Gap in our tests | Test added |
 |---|---|---|---|
 | mutmut_38, 39, 40, 41 | `<=` -> `<` in range check `min <= start <= max`, `min <= end <= max` | We tested single numbers at the limits, but no RANGE started or ended exactly at a limit | R1-R4: `0-5`, `59-59`, `0-0`, `0-59` |
@@ -99,6 +105,7 @@ Same workaround as iban/card: `@validator def cron` -> `cron = validator(cron)` 
 Lesson: BVA was applied to single values but not to range endpoints; mutation testing exposed this blind spot.
 
 ### Remaining surviving mutants (equivalent)
+
 | Mutant | Change | Why equivalent |
 |---|---|---|
 | mutmut_5 | `item.partition("/")` -> `item.rpartition("/")` | Differs only for items with 2+ slashes (e.g. `1/2/3`); in both versions one part is non-numeric, so the result is invalid either way. |
